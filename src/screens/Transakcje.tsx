@@ -56,14 +56,14 @@ export function Transakcje() {
 
   const cell = (t: Tx, c: Col) => {
     switch (c.key) {
-      case 'client': return <span className="trunc" style={{ color: 'var(--t-strong)' }}>{t.client}</span>
+      case 'client': return <span className="trunc" style={{ color: 'var(--foreground)' }}>{t.client}</span>
       case 'isin': return <span className="mono">{t.isin}</span>
       case 'dir': return <span className={`dirp ${t.dir === 'Kupno' ? 'buy' : 'sell'}`}><Icon name={t.dir === 'Kupno' ? 'arrow-down-left' : 'arrow-up-right'} size={12} />{t.dir}</span>
       case 'market': return <span className={`mkt mkt-${t.market === 'OTC' ? 'otc' : t.market === 'Catalyst' ? 'cat' : 'wse'}`}><span className="sdot" />{t.market}</span>
       case 'nominal': return <span className="num">{fmtMoney(t.nominal)} <span className="dim">PLN</span></span>
       case 'settle': return <span className="num">{fmtDate(t.settle)}</span>
       case 'id': return <span className="mono dim">{t.id}</span>
-      case 'created': return <span className="num" style={{ color: 'var(--t-3)' }}>{fmtDate(t.created)}</span>
+      case 'created': return <span className="num" style={{ color: 'var(--tertiary-foreground)' }}>{fmtDate(t.created)}</span>
     }
   }
 
@@ -140,6 +140,24 @@ export function Transakcje() {
       </div>
 
       <BulkBar count={sel.size} onClear={() => setSel(new Set())} />
+
+      {/* telefon: zamiast tabeli lista dwuwierszowa (Figma: Mobile – Transakcje). Te same dane, filtry i sortowanie. */}
+      <ul className="tx-list" aria-label="Transakcje">
+        {rows.map(t => (
+          <li key={t.id} className="tx-item">
+            <div className="tx-l1"><span className="trunc tx-client">{t.client}</span><span className="num tx-amt">{fmtMoney(t.nominal)} <span className="dim">PLN</span></span></div>
+            <div className="tx-l2"><span className="trunc tx-meta num">{t.isin} · {fmtDate(t.settle)}</span><span className="tx-tags">{cell(t, COLS[2])}{cell(t, COLS[3])}</span></div>
+          </li>
+        ))}
+        {rows.length === 0 && (
+          <li className="f-empty">
+            <span className="empty-i"><Icon name="filter" size={18} /></span>
+            <b>Żadna transakcja nie pasuje do filtrów</b>
+            <span className="muted">Usuń któryś filtr albo przejdź na inną stronę.</span>
+            <button className="btn btn-secondary" style={{ marginTop: 12 }} onClick={reset}>Wyczyść filtry</button>
+          </li>
+        )}
+      </ul>
 
       <footer className="tfoot">
         <span className="num">{nf(from)}–{nf(to)} z {nf(total)}</span>

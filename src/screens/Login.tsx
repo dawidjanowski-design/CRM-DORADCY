@@ -124,8 +124,8 @@ export function Login() {
             <span className="auth-tile warn"><Icon name="lock" size={18} /></span>
             <h1 className="auth-h" style={{ marginBottom: 4 }}>Logowanie zablokowane</h1>
             {mode === 'blokada'
-              ? <p className="muted">Za dużo nieudanych prób. Spróbuj ponownie o <b className="num" style={{ color: 'var(--t)' }}>{clock(15)}</b>.</p>
-              : <p className="muted">Konto zablokowano ze względów bezpieczeństwa. Zadzwoń do IT: <b className="num" style={{ color: 'var(--t)' }}>{IT_PHONE}</b>.</p>}
+              ? <p className="muted">Za dużo nieudanych prób. Spróbuj ponownie o <b className="num" style={{ color: 'var(--foreground)' }}>{clock(15)}</b>.</p>
+              : <p className="muted">Konto zablokowano ze względów bezpieczeństwa. Zadzwoń do IT: <b className="num" style={{ color: 'var(--foreground)' }}>{IT_PHONE}</b>.</p>}
             <button className="btn btn-secondary" onClick={() => { setFails(0); setMode('wybor'); setPwOpen(false); go('logowanie') }}>
               <Icon name="arrow-left" size={14} />Wróć do wyboru metody
             </button>
@@ -244,7 +244,7 @@ function HelpForm({ initialLogin, onBack }: { initialLogin: string; onBack: () =
     <div className="auth-card auth-center" role="status">
       <span className="auth-tile ok"><Icon name="check" size={18} /></span>
       <h1 className="auth-h" style={{ marginBottom: 4 }}>Zgłoszenie przyjęte</h1>
-      <p className="muted">Numer zgłoszenia: <b className="num" style={{ color: 'var(--t)' }}>{sent}</b>. IT odpowie na adres służbowy w godzinach pracy działu, pon.–pt. 7:30–18:00.</p>
+      <p className="muted">Numer zgłoszenia: <b className="num" style={{ color: 'var(--foreground)' }}>{sent}</b>. IT odpowie na adres służbowy w godzinach pracy działu, pon.–pt. 7:30–18:00.</p>
       <button className="btn btn-secondary" onClick={onBack}><Icon name="arrow-left" size={14} />Wróć do logowania</button>
     </div>
   )
@@ -330,7 +330,7 @@ function Sms({ initial, onBack, onDone }: { initial: string | null; onBack: () =
     <div className="auth-card">
       <button className="btn btn-ghost auth-back" onClick={onBack}><Icon name="arrow-left" size={14} />Inna metoda</button>
       <h1 className="auth-h">Wpisz kod z SMS-a nr <span className="num">{smsNo}</span></h1>
-      <p className="muted" style={{ marginTop: -12, marginBottom: 20, lineHeight: '20px' }}>Wysłaliśmy go na numer podany IT, kończący się na <span className="num" style={{ color: 'var(--t)' }}>•• 482</span>.</p>
+      <p className="muted" style={{ marginTop: -12, marginBottom: 20, lineHeight: '20px' }}>Wysłaliśmy go na numer podany IT, kończący się na <span className="num" style={{ color: 'var(--foreground)' }}>•• 482</span>.</p>
       <form className="auth-form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="code">Kod z SMS-a</label>

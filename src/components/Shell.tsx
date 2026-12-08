@@ -4,10 +4,12 @@ import { findByRoute, itemRoute, NAV, NAV_BOTTOM, visibleNav, type NavSection } 
 import { Avatar, Icon, Wordmark, menuKeys, useDismiss } from './ui'
 
 const NARROW = '(max-width: 900px)'
+// telefon: szyna i panel chowają się do jednej szuflady pod przyciskiem menu (Figma: Mobile – Menu otwarte)
+const PHONE = '(max-width: 640px)'
 
 /* Szkielet 1:1 z wireframe'u: pasek L1 przy krawędzi, panel L2 do środka, treść po prawej */
 export function Shell({ children }: { children: ReactNode }) {
-  const { route, hidden } = useApp()
+  const { route, hidden, user } = useApp()
   const top = useMemo(() => visibleNav(NAV, hidden), [hidden])
   const bottom = useMemo(() => visibleNav(NAV_BOTTOM, hidden), [hidden])
   const all = [...top, ...bottom]
@@ -15,6 +17,19 @@ export function Shell({ children }: { children: ReactNode }) {
   const [sec, setSec] = useState(hit?.sec.id ?? 'start')
   const [open, setOpen] = useState(() => !matchMedia(NARROW).matches)
   const [cmd, setCmd] = useState(false)
+  const [phone, setPhone] = useState(() => matchMedia(PHONE).matches)
+  const toggleRef = useRef<HTMLButtonElement>(null), closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const m = matchMedia(PHONE); const on = () => { setPhone(m.matches); if (m.matches) setOpen(false) }   // na telefonie startujemy z zamkniętą szufladą
+    m.addEventListener('change', on); return () => m.removeEventListener('change', on)
+  }, [])
+  // szuflada na telefonie: fokus do środka po otwarciu, z powrotem na przycisk menu po zamknięciu
+  const wasOpen = useRef(open)
+  useEffect(() => {
+    if (phone && open && !wasOpen.current) requestAnimationFrame(() => closeRef.current?.focus())
+    if (phone && !open && wasOpen.current && document.activeElement?.closest('#mnav')) toggleRef.current?.focus()
+    wasOpen.current = open
+  }, [open, phone])
 
   useEffect(() => { if (hit) setSec(hit.sec.id) }, [hit?.sec.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -26,6 +41,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const current = all.find(s => s.id === sec) ?? all[0]
   // klik w aktywną ikonę zwija panel, w inną: otwiera jej panel
   const pick = (s: NavSection) => {
+    if (phone) { setSec(s.id); return }   // w szufladzie ikona tylko przełącza listę obok
     if (s.id === current?.id) setOpen(o => !o)
     else { setSec(s.id); setOpen(true) }
   }
@@ -58,7 +74,9 @@ export function Shell({ children }: { children: ReactNode }) {
          Zwijanie panelu nie przesuwa ani logo, ani wyszukiwarki. */}
       <header className="appbar">
         <span className="ab-rail">
-          <button className="ibtn" onClick={() => setOpen(o => !o)} aria-label={open ? 'Zwiń panel modułu' : 'Pokaż panel modułu'} aria-expanded={open} title={open ? 'Zwiń panel' : 'Pokaż panel'}><Icon name="sidebar" /></button>
+          <button ref={toggleRef} className="ibtn" onClick={() => setOpen(o => !o)} aria-controls="mnav" aria-expanded={open}
+            aria-label={phone ? (open ? 'Zamknij menu' : 'Otwórz menu') : (open ? 'Zwiń panel modułu' : 'Pokaż panel modułu')}
+            title={phone ? 'Menu' : open ? 'Zwiń panel' : 'Pokaż panel'}><Icon name="sidebar" /></button>
         </span>
         <span className="ab-brand"><Brand /></span>
         <button className="search" onClick={() => setCmd(true)} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
@@ -69,6 +87,14 @@ export function Shell({ children }: { children: ReactNode }) {
         <UserMenu />
       </header>
       <div className="shell-body">
+      {/* na desktopie ten kontener nie istnieje dla układu (display: contents); na telefonie to szuflada menu */}
+      <div id="mnav" className={`mnav ${open ? 'open' : ''}`} {...(phone ? { role: 'dialog', 'aria-modal': open, 'aria-label': 'Menu' } : {})}
+        {...(phone && !open ? { inert: '' } : {})} onKeyDown={e => { if (phone && e.key === 'Escape') { e.preventDefault(); setOpen(false) } }}>
+      <div className="mnav-head">
+        <Brand />
+        <button ref={closeRef} className="ibtn mnav-x" onClick={() => setOpen(false)} aria-label="Zamknij menu"><Icon name="x" /></button>
+      </div>
+      <div className="mnav-cols">
       <nav className="rail" aria-label="Moduły" onKeyDown={railKeys}>
         <div className="rail-list">{top.map(rail)}</div>
         {bottom.length > 0 && <span className="rail-sep" />}
@@ -116,6 +142,15 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </aside>
       )}
+      </div>
+      <div className="mnav-foot">
+        <a className="mnav-me" href="#/profil" onClick={() => setOpen(false)}>
+          <Avatar initials={user.initials} color={user.color} size={32} />
+          <span className="two"><span className="trunc">{user.name}</span><span className="meta trunc">{user.title}{user.pok ? ` · ${user.pok}` : ''}</span></span>
+        </a>
+        <button className="ibtn" onClick={() => { setOpen(false); go('logowanie?wylogowano=1') }} aria-label="Wyloguj" title="Wyloguj"><Icon name="log-out" /></button>
+      </div>
+      </div>
       {open && current && <div className="panel-scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
 
       <div className="col">
@@ -169,7 +204,7 @@ function UserMenu() {
         <div className="m-card" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <Avatar initials={user.initials} color={user.color} size={32} />
           <div style={{ minWidth: 0 }}>
-            <div className="trunc" style={{ color: 'var(--t-strong)', fontWeight: 600 }}>{user.name}</div>
+            <div className="trunc" style={{ color: 'var(--foreground)', fontWeight: 600 }}>{user.name}</div>
             <div className="trunc muted" style={{ fontSize: 12, marginTop: 2 }}>{user.title}</div>
           </div>
         </div>

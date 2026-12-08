@@ -91,7 +91,7 @@ function PersonDetail({ name, onRequest }: { name: string; onRequest: (p: string
               return (
                 <div key={a.id} className={`acc-row ${isOpen ? 'open' : ''}`} role="rowgroup">
                   <button className="tr" role="row" aria-expanded={isOpen} aria-controls={`src-${a.id}`} onClick={() => setOpen(isOpen ? null : a.id)}>
-                    <span role="cell" className="two"><span className="trunc" style={{ color: 'var(--t-strong)' }}>{a.resource}</span><span className="meta trunc">{a.system}{a.fields && ` · ${a.fields}`}</span></span>
+                    <span role="cell" className="two"><span className="trunc" style={{ color: 'var(--foreground)' }}>{a.resource}</span><span className="meta trunc">{a.system}{a.fields && ` · ${a.fields}`}</span></span>
                     <span role="cell"><span className={`lvl lvl-${a.level === 'Edycja' ? 'e' : 'o'}`}>{a.level}</span></span>
                     <span role="cell" className="trunc">{a.scope}</span>
                     <span role="cell"><span className="chip"><Icon name={a.sources.length > 1 ? 'layers' : a.sources[0].kind === 'rola' ? 'users' : 'user'} size={14} /><span className="trunc">{src}</span></span></span>
@@ -142,7 +142,7 @@ function PersonDetail({ name, onRequest }: { name: string; onRequest: (p: string
       </InsetCard>
 
       <Dialog open={!!confirm} onClose={() => setConfirm(null)} title={`Odebrać dostęp: ${confirm?.resource ?? ''}?`}
-        sub={confirm && <>{name} straci <b style={{ color: 'var(--t)' }}>{confirm.level.toLowerCase()} · {confirm.scope.toLowerCase()}</b> z nadania indywidualnego. Dostępy wynikające z ról zostają bez zmian.</>}
+        sub={confirm && <>{name} straci <b style={{ color: 'var(--foreground)' }}>{confirm.level.toLowerCase()} · {confirm.scope.toLowerCase()}</b> z nadania indywidualnego. Dostępy wynikające z ról zostają bez zmian.</>}
         footer={<><button className="btn btn-ghost" onClick={() => setConfirm(null)}>Anuluj</button><button className="btn btn-primary" onClick={doRevoke}>Odbierz dostęp</button></>}>
         <p className="hint">{confirm?.system === 'MS DOS' ? 'MS DOS wykona zmianę od razu.' : 'Zmianę wykona IT. Do tego czasu dostęp pozostaje aktywny.'} Odebranie trafi do historii jako wniosek.</p>
       </Dialog>

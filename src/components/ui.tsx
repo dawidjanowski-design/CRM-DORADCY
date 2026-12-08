@@ -189,7 +189,7 @@ export function Drawer({ open, onClose, title, icon, children, footer }: {
       <div className={`scrim ${open ? 'open' : ''}`} onClick={onClose} aria-hidden="true" />
       <section ref={ref} className={`drawer ${open ? 'open' : ''}`} role="dialog" aria-modal="true" aria-label={title} aria-hidden={!open}>
         {open && <>
-          <div className="dw-head">{icon && <Icon name={icon} />}<span style={{ color: 'var(--t)' }}>{title}</span><span className="grow" />
+          <div className="dw-head">{icon && <Icon name={icon} />}<span style={{ color: 'var(--foreground)' }}>{title}</span><span className="grow" />
             <button className="ibtn" onClick={onClose} aria-label="Zamknij"><Icon name="x" /></button></div>
           <div className="dw-body">{children}</div>
           {footer && <div className="dw-foot">{footer}</div>}

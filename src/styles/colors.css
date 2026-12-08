@@ -1,0 +1,105 @@
+/* Wygenerowane z design-system/tokens.json przez design-system/build.mjs. Nie edytuj ręcznie. */
+:root{
+  /* Powierzchnie */
+  --background:#F9F9F9;
+  --foreground:#222222;
+  --card:#FFFFFF;
+  --card-foreground:#222222;
+  --popover:#FFFFFF;
+  --popover-foreground:#222222;
+  --muted:#F7F7F8;
+  --muted-foreground:#727272;
+  --border:#EEEFF2;
+  --input:rgba(0,0,0,.10);
+  --input-strong:#C9CDD6;
+  --badge:#EAEAED;
+  /* Tekst (stopnie) */
+  --tertiary-foreground:#666666;
+  --subtle-foreground:#8A8A8A;
+  --disabled-foreground:#C4C4C4;
+  /* Przyciski i interakcje */
+  --primary:#1A1A1A;
+  --primary-foreground:#FFFFFF;
+  --primary-hover:#000000;
+  --secondary:#F4F4F5;
+  --secondary-foreground:#555555;
+  --outline-hover:#FAFAFA;
+  --accent:#F1F1F1;
+  --accent-foreground:#222222;
+  --accent-active:#EDEDED;
+  --ring:#2F7BF6;
+  --ring-halo:rgba(47,123,246,0.15);
+  --ring-inverse:#8EAEFF;
+  --scrim:rgba(17,17,17,.14);
+  /* Zaznaczenie (akcent niebieski) */
+  --highlight:#2F7BF6;
+  --highlight-foreground:#1D4FB8;
+  --highlight-muted:#F3F7FF;
+  --highlight-muted-hover:#EAF0FE;
+  --highlight-border:rgba(47,123,246,0.28);
+  /* Statusy */
+  --destructive:#E5484D;
+  --destructive-muted:#FDECEC;
+  --destructive-muted-foreground:#B4232A;
+  --destructive-halo:rgba(229,72,77,0.12);
+  --destructive-inverse:#FF9A9D;
+  --destructive-inverse-hover:#FFB3B5;
+  --success:#1FB34A;
+  --success-muted:#E5F6E9;
+  --success-muted-foreground:#12702C;
+  --success-inverse:#7CDB98;
+  --warning:#E08A00;
+  --warning-muted:#FFF4E0;
+  --warning-muted-foreground:#8A5300;
+  --info:#2F7BF6;
+  --info-muted:#EAF0FE;
+  --info-muted-foreground:#2A4BA0;
+  /* Ciemne powierzchnie (toast, pasek zaznaczenia) */
+  --primary-muted-foreground:rgba(255,255,255,0.64);
+  --primary-accent:rgba(255,255,255,0.12);
+  --primary-accent-active:rgba(255,255,255,0.2);
+  --primary-border:rgba(255,255,255,0.16);
+  /* Nawigacja (sidebar) */
+  --sidebar:#F9F9F9;
+  --sidebar-foreground:#666666;
+  --sidebar-primary:#FFFFFF;
+  --sidebar-primary-foreground:#222222;
+  --sidebar-accent:#F1F1F1;
+  --sidebar-accent-foreground:#222222;
+  --sidebar-border:#EEEFF2;
+  --sidebar-ring:#2F7BF6;
+  /* Wykresy */
+  --chart-1:#2F7BF6;
+  --chart-2:#1FB34A;
+  --chart-3:#E08A00;
+  --chart-4:#8B5CF6;
+  --chart-5:#E5484D;
+  /* Tagi i awatary */
+  --tag-blue:#EAF0FE;
+  --tag-blue-foreground:#2A4BA0;
+  --tag-green:#E5F6E9;
+  --tag-green-foreground:#12702C;
+  --tag-amber:#FFF4E0;
+  --tag-amber-foreground:#8A5300;
+  --tag-red:#FDECEC;
+  --tag-red-foreground:#B4232A;
+  --tag-violet:#F1ECFE;
+  --tag-violet-foreground:#5B3DC8;
+  --tag-blue-accent:#2F7BF6;
+  --tag-green-accent:#1FB34A;
+  --tag-amber-accent:#E08A00;
+  --tag-red-accent:#E5484D;
+  --tag-violet-accent:#8B5CF6;
+  --avatar-1:#FDE4D6;
+  --avatar-2:#DCE6FE;
+  --avatar-3:#E5F6E9;
+  --avatar-4:#EFE3FA;
+  --avatar-5:#FBE4EE;
+  --avatar-6:#E6F2F5;
+  --avatar-1-foreground:#8A3F17;
+  --avatar-2-foreground:#2A4BA0;
+  --avatar-3-foreground:#12702C;
+  --avatar-4-foreground:#62299A;
+  --avatar-5-foreground:#8C2152;
+  --avatar-6-foreground:#1D5866;
+}

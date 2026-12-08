@@ -97,7 +97,7 @@ function RoleDetail({ role }: { role: RoleDef }) {
             const dirty = !same(p, b)
             return (
               <div key={p.id} className={`tr ${dirty ? 'dirty' : ''} ${p.level === 'Brak' ? 'off' : ''}`} role="row">
-                <span role="cell"><span className="trunc" style={{ color: 'var(--t-strong)' }} title={p.name}>{p.name}</span></span>
+                <span role="cell"><span className="trunc" style={{ color: 'var(--foreground)' }} title={p.name}>{p.name}</span></span>
                 <span role="cell" className="two">
                   <FieldPicker perm={p} disabled={p.level === 'Brak'} onChange={fields => upd(p.id, { fields })} />
                   {!p.fields.length && p.level !== 'Brak' && <span className="err" style={{ marginTop: 4 }}>Wybierz co najmniej jedno pole</span>}
@@ -130,7 +130,7 @@ function RoleDetail({ role }: { role: RoleDef }) {
       {!edit && <p className="hint">{owner ? 'Jesteś właścicielem tej roli: decydujesz o wnioskach o nią. Skład roli zmienia administrator CBU.' : 'Skład roli zmienia administrator CBU.'}</p>}
 
       <Dialog open={review} onClose={() => setReview(false)} width={520} title={`Zapisać zmiany w roli „${role.name}”?`}
-        sub={<>Zmiana obejmie od razu <b style={{ color: 'var(--t)' }} className="num">{role.holderCount}</b> posiadaczy roli.{role.compliance && ' Rola wymaga zgody Compliance, więc zmiana trafi też do jej rejestru.'}</>}
+        sub={<>Zmiana obejmie od razu <b style={{ color: 'var(--foreground)' }} className="num">{role.holderCount}</b> posiadaczy roli.{role.compliance && ' Rola wymaga zgody Compliance, więc zmiana trafi też do jej rejestru.'}</>}
         footer={<><button className="btn btn-ghost" onClick={() => setReview(false)}>Wróć do edycji</button><button className="btn btn-primary" onClick={save}>Zapisz zmiany</button></>}>
         <ul className="diff">
           {changes.map((c, i) => (
@@ -171,7 +171,7 @@ function AddPerm({ existing, onAdd }: { existing: string[]; onAdd: (name: string
         <div style={{ maxHeight: 280, overflowY: 'auto' }}>
           {left.map(p => (
             <button key={p.name} className="mi" role="menuitem" tabIndex={-1} style={{ height: 44 }} onClick={() => { onAdd(p.name, p.fields); setOpen(false); btn.current?.focus() }}>
-              <span className="two" style={{ padding: 0 }}><span className="trunc">{p.name}</span><span className="meta trunc" style={{ fontSize: 12, color: 'var(--t-4)' }}>{p.fields.join(', ')}</span></span>
+              <span className="two" style={{ padding: 0 }}><span className="trunc">{p.name}</span><span className="meta trunc" style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>{p.fields.join(', ')}</span></span>
             </button>
           ))}
         </div>

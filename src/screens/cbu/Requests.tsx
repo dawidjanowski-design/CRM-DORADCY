@@ -98,7 +98,7 @@ function ItemCard({ r, it }: { r: Request; it: ReqItem }) {
       <div className="item">
         <div className="item-top">
           <span className="tile"><Icon name={it.system === 'MS DOS' ? (it.kind === 'rola' ? 'users' : 'unlock') : 'folder'} size={14} /></span>
-          <span className="two"><span style={{ color: 'var(--t-strong)' }}>{it.what}</span>
+          <span className="two"><span style={{ color: 'var(--foreground)' }}>{it.what}</span>
             <span className="meta">{[it.level, it.scope, it.system].filter(Boolean).join(' · ')}</span></span>
         </div>
         <ol className="track" aria-label="Ścieżka decyzji">
@@ -110,7 +110,7 @@ function ItemCard({ r, it }: { r: Request; it: ReqItem }) {
           ))}
         </ol>
         {st.s === 'odmowa' && st.step.reason && <div className="refusal"><Icon name="x-circle" size={14} /><div><b>{st.step.who} odmówił(a)</b><p>{st.step.reason}</p></div></div>}
-        {waitingFor && !itTurn && <p className="muted">Czeka na: <span style={{ color: 'var(--t)' }}>{waitingFor}</span></p>}
+        {waitingFor && !itTurn && <p className="muted">Czeka na: <span style={{ color: 'var(--foreground)' }}>{waitingFor}</span></p>}
         {itTurn && (
           <div className="decide">
             <span className="udot" /><span>IT wykonuje zmianę ręcznie i potwierdza ją tutaj</span>
