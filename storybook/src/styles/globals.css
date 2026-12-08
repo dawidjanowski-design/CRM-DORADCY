@@ -1,0 +1,224 @@
+/* Wygenerowane z design-system/tokens.json przez design-system/build.mjs. Nie edytuj ręcznie. */
+/* Podmień nim app/globals.css (albo src/index.css) w projekcie shadcn/ui z Tailwindem v4.
+   Nazwy z shadcn działają 1:1. Rozszerzenia MS DOS spoza shadcn (62) opisuje design-system/README.md. */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* promienie: kontrolki 8 px, karty 12 px (rounded-xl), karta inset 14 px na zewnątrz i 10 px w środku */
+  --radius: 0.5rem;
+  /* Powierzchnie */
+  --background: #F9F9F9; /* tło aplikacji i panelu nawigacji */
+  --foreground: #222222; /* tytuły, treść, komórki, tekst w polach */
+  --card: #FFFFFF; /* karta treści, wewnętrzna karta inset */
+  --card-foreground: #222222; /* tekst na karcie */
+  --popover: #FFFFFF; /* menu, dropdowny, dialogi, szuflady */
+  --popover-foreground: #222222; /* tekst w menu */
+  --muted: #F7F7F8; /* zagłębione tło, zewnętrzna ramka karty inset */
+  --muted-foreground: #727272; /* meta, opisy, etykiety sekcji, placeholdery (min. 4.5:1) */
+  --border: #EEEFF2; /* linie podziału, obwódki tabel */
+  --input: #0000001A; /* obwódka pól formularza */
+  --input-strong: #C9CDD6; /* obwódka checkboxa i radia */
+  --badge: #EAEAED; /* licznik przy tytule, w zakładkach */
+  /* Tekst (stopnie) */
+  --tertiary-foreground: #666666; /* nieaktywna nawigacja, etykiety paska narzędzi, daty */
+  --subtle-foreground: #8A8A8A; /* tylko ikony, strzałki i kursory, nigdy tekst (min. 3:1) */
+  --disabled-foreground: #C4C4C4; /* wyłączone pozycje */
+  /* Przyciski i interakcje */
+  --primary: #1A1A1A; /* główny przycisk, toast, tooltip, pasek zaznaczenia */
+  --primary-foreground: #FFFFFF; /* tekst na primary */
+  --primary-hover: #000000; /* hover głównego przycisku */
+  --secondary: #F4F4F5; /* chipy, tło pozycji menu po najechaniu */
+  --secondary-foreground: #555555; /* tekst chipów */
+  --outline-hover: #FAFAFA; /* hover przycisku outline, pigułek filtrów, wierszy tabeli */
+  --accent: #F1F1F1; /* hover przycisku ghost, ikon, nawigacji */
+  --accent-foreground: #222222; /* tekst i ikona po najechaniu */
+  --accent-active: #EDEDED; /* element wybrany, menu użytkownika po najechaniu */
+  --ring: #2F7BF6; /* obrys focusu (2 px) */
+  --ring-halo: #2F7BF626; /* poświata pola z focusem (4 px) */
+  --ring-inverse: #8EAEFF; /* focus na ciemnym tle */
+  --scrim: #11111124; /* przyciemnienie pod dialogiem i szufladą */
+  /* Zaznaczenie (akcent niebieski) */
+  --highlight: #2F7BF6; /* zaznaczone wiersze, aktywne filtry, nieprzeczytane */
+  --highlight-foreground: #1D4FB8; /* tekst aktywnego filtra */
+  --highlight-muted: #F3F7FF; /* tło aktywnego filtra i zaznaczenia */
+  --highlight-muted-hover: #EAF0FE; /* hover aktywnego filtra */
+  --highlight-border: #2F7BF647; /* obwódka aktywnego filtra */
+  /* Statusy */
+  --destructive: #E5484D; /* błąd, usuń, kropka statusu */
+  --destructive-muted: #FDECEC; /* tło statusu błędu, po terminie */
+  --destructive-muted-foreground: #B4232A; /* tekst statusu błędu, przycisk usuń */
+  --destructive-halo: #E5484D1F; /* poświata pola z błędem */
+  --destructive-inverse: #FF9A9D; /* usuń na ciemnym pasku */
+  --destructive-inverse-hover: #FFB3B5; /* usuń na ciemnym pasku, hover */
+  --success: #1FB34A; /* sukces, kupno, kropka statusu */
+  --success-muted: #E5F6E9; /* tło statusu sukcesu */
+  --success-muted-foreground: #12702C; /* tekst statusu sukcesu */
+  --success-inverse: #7CDB98; /* ikona sukcesu w toaście */
+  --warning: #E08A00; /* ostrzeżenie, kropka statusu */
+  --warning-muted: #FFF4E0; /* tło ostrzeżenia, termin dziś */
+  --warning-muted-foreground: #8A5300; /* tekst ostrzeżenia */
+  --info: #2F7BF6; /* informacja, kropka statusu */
+  --info-muted: #EAF0FE; /* tło informacji */
+  --info-muted-foreground: #2A4BA0; /* tekst informacji */
+  /* Ciemne powierzchnie (toast, pasek zaznaczenia) */
+  --primary-muted-foreground: #FFFFFFA3; /* drugorzędny tekst i ikony na ciemnym tle */
+  --primary-accent: #FFFFFF1F; /* hover przycisku na ciemnym tle */
+  --primary-accent-active: #FFFFFF33; /* przycisk na ciemnym tle po najechaniu (toast) */
+  --primary-border: #FFFFFF29; /* separator na ciemnym tle */
+  /* Nawigacja (sidebar) */
+  --sidebar: #F9F9F9; /* tło szyny i panelu */
+  --sidebar-foreground: #666666; /* nieaktywne pozycje */
+  --sidebar-primary: #FFFFFF; /* aktywna pozycja szyny (biały kafelek) */
+  --sidebar-primary-foreground: #222222; /* tekst aktywnej pozycji */
+  --sidebar-accent: #F1F1F1; /* hover pozycji */
+  --sidebar-accent-foreground: #222222; /* tekst po najechaniu */
+  --sidebar-border: #EEEFF2; /* linie w panelu */
+  --sidebar-ring: #2F7BF6; /* focus w nawigacji */
+  /* Wykresy */
+  --chart-1: #2F7BF6; /* seria 1 */
+  --chart-2: #1FB34A; /* seria 2 */
+  --chart-3: #E08A00; /* seria 3 */
+  --chart-4: #8B5CF6; /* seria 4 */
+  --chart-5: #E5484D; /* seria 5 */
+  /* Tagi i awatary */
+  --tag-blue: #EAF0FE; /* tag: nowy formularz, rynek GPW, termin jutro */
+  --tag-blue-foreground: #2A4BA0;
+  --tag-green: #E5F6E9; /* tag: przydział, kupno */
+  --tag-green-foreground: #12702C;
+  --tag-amber: #FFF4E0; /* tag: transakcja, rynek Catalyst, termin dziś */
+  --tag-amber-foreground: #8A5300;
+  --tag-red: #FDECEC; /* tag: sprzedaż, po terminie */
+  --tag-red-foreground: #B4232A;
+  --tag-violet: #F1ECFE; /* tag: zapis na emisję, rynek OTC */
+  --tag-violet-foreground: #5B3DC8;
+  --tag-blue-accent: #2F7BF6; /* kropka tagu */
+  --tag-green-accent: #1FB34A; /* kropka i ikona tagu */
+  --tag-amber-accent: #E08A00; /* kropka tagu */
+  --tag-red-accent: #E5484D; /* ikona tagu */
+  --tag-violet-accent: #8B5CF6; /* kropka tagu */
+  --avatar-1: #FDE4D6; /* awatar 1, tekst: orange.700 */
+  --avatar-2: #DCE6FE; /* awatar 2, tekst: blue.700 */
+  --avatar-3: #E5F6E9; /* awatar 3, tekst: green.700 */
+  --avatar-4: #EFE3FA; /* awatar 4, tekst: purple.700 */
+  --avatar-5: #FBE4EE; /* awatar 5, tekst: pink.700 */
+  --avatar-6: #E6F2F5; /* awatar 6, tekst: teal.700 */
+  --avatar-1-foreground: #8A3F17;
+  --avatar-2-foreground: #2A4BA0;
+  --avatar-3-foreground: #12702C;
+  --avatar-4-foreground: #62299A;
+  --avatar-5-foreground: #8C2152;
+  --avatar-6-foreground: #1D5866;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-strong: var(--input-strong);
+  --color-badge: var(--badge);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-outline-hover: var(--outline-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-active: var(--accent-active);
+  --color-ring: var(--ring);
+  --color-ring-halo: var(--ring-halo);
+  --color-ring-inverse: var(--ring-inverse);
+  --color-scrim: var(--scrim);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-muted: var(--highlight-muted);
+  --color-highlight-muted-hover: var(--highlight-muted-hover);
+  --color-highlight-border: var(--highlight-border);
+  --color-destructive: var(--destructive);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-destructive-muted-foreground: var(--destructive-muted-foreground);
+  --color-destructive-halo: var(--destructive-halo);
+  --color-destructive-inverse: var(--destructive-inverse);
+  --color-destructive-inverse-hover: var(--destructive-inverse-hover);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-success-muted-foreground: var(--success-muted-foreground);
+  --color-success-inverse: var(--success-inverse);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-muted-foreground: var(--warning-muted-foreground);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-info-muted-foreground: var(--info-muted-foreground);
+  --color-primary-muted-foreground: var(--primary-muted-foreground);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary-accent-active: var(--primary-accent-active);
+  --color-primary-border: var(--primary-border);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-tag-blue: var(--tag-blue);
+  --color-tag-blue-foreground: var(--tag-blue-foreground);
+  --color-tag-green: var(--tag-green);
+  --color-tag-green-foreground: var(--tag-green-foreground);
+  --color-tag-amber: var(--tag-amber);
+  --color-tag-amber-foreground: var(--tag-amber-foreground);
+  --color-tag-red: var(--tag-red);
+  --color-tag-red-foreground: var(--tag-red-foreground);
+  --color-tag-violet: var(--tag-violet);
+  --color-tag-violet-foreground: var(--tag-violet-foreground);
+  --color-tag-blue-accent: var(--tag-blue-accent);
+  --color-tag-green-accent: var(--tag-green-accent);
+  --color-tag-amber-accent: var(--tag-amber-accent);
+  --color-tag-red-accent: var(--tag-red-accent);
+  --color-tag-violet-accent: var(--tag-violet-accent);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-avatar-1-foreground: var(--avatar-1-foreground);
+  --color-avatar-2-foreground: var(--avatar-2-foreground);
+  --color-avatar-3-foreground: var(--avatar-3-foreground);
+  --color-avatar-4-foreground: var(--avatar-4-foreground);
+  --color-avatar-5-foreground: var(--avatar-5-foreground);
+  --color-avatar-6-foreground: var(--avatar-6-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

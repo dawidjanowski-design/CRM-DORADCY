@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/blocks'
+
+<Meta title="Wprowadzenie" />
+
+# MS DOS · design system
+
+Komponenty **shadcn/ui + Tailwind v4** na tokenach MS DOS. Ten sam zestaw kolorów jest w Figmie (plik ERP-UI, kolekcja „MS DOS · kolory”) i w prototypie.
+
+## Jak to podpiąć w aplikacji
+
+1. Skopiuj `design-system/dist/globals.css` do projektu w miejsce `globals.css`.
+2. Komponenty dodawaj przez `npx shadcn add …`, a potem przenieś zmiany klas z `storybook/src/components/ui` (stany i wysokości MS DOS).
+3. W kodzie używaj tylko tokenów semantycznych: `bg-card`, `text-muted-foreground`, `bg-success-muted`… Nigdy hexów ani kolorów bazowych.
+
+## Skąd są kolory
+
+Źródło prawdy to `design-system/tokens.json` (format DTCG). Po zmianie uruchom `npm run tokens`. Generator odświeży `globals.css` dla aplikacji, Storybooka i prototypu.
+
+## Co tu jest
+
+- **Tokeny / Kolory:** każdy token z klasą Tailwinda, wartością, kolorem bazowym i kontrastem.
+- **Tokeny / Stany:** hover, wybrany, focus i wyłączony dla każdego typu kontrolki.
+- **Komponenty:** Button, Badge, Input, Checkbox, Tabs, Table, Dialog, Sheet, Tooltip w wariantach MS DOS.
+
+Zasady i lista rozszerzeń spoza shadcn: `design-system/README.md`.

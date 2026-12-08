@@ -10,7 +10,7 @@
   --muted:#F7F7F8;
   --muted-foreground:#727272;
   --border:#EEEFF2;
-  --input:rgba(0,0,0,.10);
+  --input:#0000001A;
   --input-strong:#C9CDD6;
   --badge:#EAEAED;
   /* Tekst (stopnie) */
@@ -28,20 +28,20 @@
   --accent-foreground:#222222;
   --accent-active:#EDEDED;
   --ring:#2F7BF6;
-  --ring-halo:rgba(47,123,246,0.15);
+  --ring-halo:#2F7BF626;
   --ring-inverse:#8EAEFF;
-  --scrim:rgba(17,17,17,.14);
+  --scrim:#11111124;
   /* Zaznaczenie (akcent niebieski) */
   --highlight:#2F7BF6;
   --highlight-foreground:#1D4FB8;
   --highlight-muted:#F3F7FF;
   --highlight-muted-hover:#EAF0FE;
-  --highlight-border:rgba(47,123,246,0.28);
+  --highlight-border:#2F7BF647;
   /* Statusy */
   --destructive:#E5484D;
   --destructive-muted:#FDECEC;
   --destructive-muted-foreground:#B4232A;
-  --destructive-halo:rgba(229,72,77,0.12);
+  --destructive-halo:#E5484D1F;
   --destructive-inverse:#FF9A9D;
   --destructive-inverse-hover:#FFB3B5;
   --success:#1FB34A;
@@ -55,10 +55,10 @@
   --info-muted:#EAF0FE;
   --info-muted-foreground:#2A4BA0;
   /* Ciemne powierzchnie (toast, pasek zaznaczenia) */
-  --primary-muted-foreground:rgba(255,255,255,0.64);
-  --primary-accent:rgba(255,255,255,0.12);
-  --primary-accent-active:rgba(255,255,255,0.2);
-  --primary-border:rgba(255,255,255,0.16);
+  --primary-muted-foreground:#FFFFFFA3;
+  --primary-accent:#FFFFFF1F;
+  --primary-accent-active:#FFFFFF33;
+  --primary-border:#FFFFFF29;
   /* Nawigacja (sidebar) */
   --sidebar:#F9F9F9;
   --sidebar-foreground:#666666;

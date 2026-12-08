@@ -1,0 +1,3 @@
+/* Storybook: tokeny i komponenty z jednego globals.css (generowany z design-system/tokens.json) */
+@import "./globals.css";
+@source "../";
