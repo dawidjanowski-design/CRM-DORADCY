@@ -13,7 +13,7 @@ const preview: Preview = {
         { name: 'tło aplikacji', value: '#F9F9F9' },
       ],
     },
-    options: { storySort: { order: ['Wprowadzenie', 'Tokeny', ['Kolory', 'Stany', 'Paleta bazowa'], 'Komponenty'] } },
+    options: { storySort: { order: ['Wprowadzenie', 'Tokeny', ['Kolory', 'Stany', 'Paleta bazowa'], 'Komponenty', 'Wzorce', 'Ekrany'] } },
   },
   decorators: [Story => <TooltipProvider delayDuration={200}><Story /></TooltipProvider>],
 }
