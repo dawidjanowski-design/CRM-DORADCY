@@ -4,3 +4,6 @@ dist
 .vercel
 *.tsbuildinfo
 .claude/
+
+# gotowy globals.css dla dev teamu (generowany z design-system/tokens.json) ma być w repo
+!design-system/dist/
