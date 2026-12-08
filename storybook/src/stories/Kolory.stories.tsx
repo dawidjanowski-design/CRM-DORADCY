@@ -3,7 +3,7 @@ import { contrast, groups, isText, primitives, semantic, type Semantic } from '.
 
 /* Tokeny kolorów w semantyce shadcn. Każdy token to zmienna CSS (--muted-foreground)
    i klasa Tailwinda (text-muted-foreground, bg-muted, border-border…). */
-const meta: Meta = { title: 'Tokeny/Kolory', parameters: { layout: 'fullscreen' } }
+const meta: Meta = { title: 'Tokeny/Kolory', parameters: { layout: 'fullscreen', options: { showPanel: false } } }
 export default meta
 
 const CARD = '#FFFFFF', BG = '#F9F9F9'
@@ -53,10 +53,11 @@ function Group({ name }: { name: string }) {
     <section className="rounded-[14px] bg-muted p-1">
       <h2 className="flex h-9 items-center px-3 text-[13px] font-semibold text-foreground">{name}<span className="ml-2 rounded-full bg-badge px-1.5 text-[11px] text-secondary-foreground">{rows.length}</span></h2>
       <div className="overflow-hidden rounded-[10px] border border-border bg-card">
-        <table className="w-full text-left text-[13px]">
+        {/* stałe szerokości kolumn: tabele wszystkich grup równają się do siebie */}
+        <table className="w-full table-fixed text-left text-[13px]">
           <thead>
             <tr className="border-b border-border text-xs text-tertiary-foreground">
-              <th className="h-10 w-14 pl-4 font-medium" /><th className="font-medium">Token</th><th className="font-medium">Klasa Tailwind</th><th className="font-medium">Wartość</th><th className="font-medium">Kolor bazowy</th><th className="pr-4 font-medium">Kontrast</th>
+              <th className="h-10 w-16 pl-4 font-medium" /><th className="w-[34%] font-medium">Token</th><th className="w-[24%] font-medium">Klasa Tailwind</th><th className="w-[11%] font-medium">Wartość</th><th className="w-[13%] font-medium">Kolor bazowy</th><th className="pr-4 font-medium">Kontrast</th>
             </tr>
           </thead>
           <tbody className="[&>tr:last-child]:border-0">{rows.map(t => <Row key={t.name} t={t} />)}</tbody>

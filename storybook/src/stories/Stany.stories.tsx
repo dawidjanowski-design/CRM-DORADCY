@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 
 /* Stany interakcji: spoczynek, hover, wybrany, focus, wyłączony.
    Hover i focus są tu wymuszone klasami, żeby było je widać obok siebie; w komponentach działają same. */
-const meta: Meta = { title: 'Tokeny/Stany', parameters: { layout: 'fullscreen' } }
+const meta: Meta = { title: 'Tokeny/Stany', parameters: { layout: 'fullscreen', options: { showPanel: false } } }
 export default meta
 
 const ROWS: { el: string; rest: string; hover: string; active: string; focus: string }[] = [

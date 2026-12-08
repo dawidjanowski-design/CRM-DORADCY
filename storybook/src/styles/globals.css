@@ -8,66 +8,77 @@
 :root {
   /* promienie: kontrolki 8 px, karty 12 px (rounded-xl), karta inset 14 px na zewnątrz i 10 px w środku */
   --radius: 0.5rem;
-  /* Powierzchnie */
+  /* base */
   --background: #F9F9F9; /* tło aplikacji i panelu nawigacji */
   --foreground: #222222; /* tytuły, treść, komórki, tekst w polach */
+  /* card */
   --card: #FFFFFF; /* karta treści, wewnętrzna karta inset */
   --card-foreground: #222222; /* tekst na karcie */
+  /* popover */
   --popover: #FFFFFF; /* menu, dropdowny, dialogi, szuflady */
   --popover-foreground: #222222; /* tekst w menu */
-  --muted: #F7F7F8; /* zagłębione tło, zewnętrzna ramka karty inset */
-  --muted-foreground: #727272; /* meta, opisy, etykiety sekcji, placeholdery (min. 4.5:1) */
-  --border: #EEEFF2; /* linie podziału, obwódki tabel */
-  --input: #0000001A; /* obwódka pól formularza */
-  --input-strong: #C9CDD6; /* obwódka checkboxa i radia */
-  --badge: #EAEAED; /* licznik przy tytule, w zakładkach */
-  /* Tekst (stopnie) */
-  --tertiary-foreground: #666666; /* nieaktywna nawigacja, etykiety paska narzędzi, daty */
-  --subtle-foreground: #8A8A8A; /* tylko ikony, strzałki i kursory, nigdy tekst (min. 3:1) */
-  --disabled-foreground: #C4C4C4; /* wyłączone pozycje */
-  /* Przyciski i interakcje */
+  /* primary */
   --primary: #1A1A1A; /* główny przycisk, toast, tooltip, pasek zaznaczenia */
   --primary-foreground: #FFFFFF; /* tekst na primary */
   --primary-hover: #000000; /* hover głównego przycisku */
+  /* secondary */
   --secondary: #F4F4F5; /* chipy, tło pozycji menu po najechaniu */
   --secondary-foreground: #555555; /* tekst chipów */
-  --outline-hover: #FAFAFA; /* hover przycisku outline, pigułek filtrów, wierszy tabeli */
+  --badge: #EAEAED; /* licznik przy tytule, w zakładkach */
+  /* muted */
+  --muted: #F7F7F8; /* zagłębione tło, zewnętrzna ramka karty inset */
+  --muted-foreground: #727272; /* meta, opisy, etykiety sekcji, placeholdery (min. 4.5:1) */
+  /* accent */
   --accent: #F1F1F1; /* hover przycisku ghost, ikon, nawigacji */
   --accent-foreground: #222222; /* tekst i ikona po najechaniu */
   --accent-active: #EDEDED; /* element wybrany, menu użytkownika po najechaniu */
+  --outline-hover: #FAFAFA; /* hover przycisku outline, pigułek filtrów, wierszy tabeli */
+  /* text */
+  --tertiary-foreground: #666666; /* nieaktywna nawigacja, etykiety paska narzędzi, daty */
+  --subtle-foreground: #8A8A8A; /* tylko ikony, strzałki i kursory, nigdy tekst (min. 3:1) */
+  --disabled-foreground: #C4C4C4; /* wyłączone pozycje */
+  /* border */
+  --border: #EEEFF2; /* linie podziału, obwódki tabel */
+  --input: #0000001A; /* obwódka pól formularza */
+  --input-strong: #C9CDD6; /* obwódka checkboxa i radia */
+  /* ring */
   --ring: #2F7BF6; /* obrys focusu (2 px) */
   --ring-halo: #2F7BF626; /* poświata pola z focusem (4 px) */
   --ring-inverse: #8EAEFF; /* focus na ciemnym tle */
-  --scrim: #11111124; /* przyciemnienie pod dialogiem i szufladą */
-  /* Zaznaczenie (akcent niebieski) */
+  /* highlight */
   --highlight: #2F7BF6; /* zaznaczone wiersze, aktywne filtry, nieprzeczytane */
   --highlight-foreground: #1D4FB8; /* tekst aktywnego filtra */
   --highlight-muted: #F3F7FF; /* tło aktywnego filtra i zaznaczenia */
   --highlight-muted-hover: #EAF0FE; /* hover aktywnego filtra */
   --highlight-border: #2F7BF647; /* obwódka aktywnego filtra */
-  /* Statusy */
+  /* destructive */
   --destructive: #E5484D; /* błąd, usuń, kropka statusu */
   --destructive-muted: #FDECEC; /* tło statusu błędu, po terminie */
   --destructive-muted-foreground: #B4232A; /* tekst statusu błędu, przycisk usuń */
   --destructive-halo: #E5484D1F; /* poświata pola z błędem */
   --destructive-inverse: #FF9A9D; /* usuń na ciemnym pasku */
   --destructive-inverse-hover: #FFB3B5; /* usuń na ciemnym pasku, hover */
+  /* success */
   --success: #1FB34A; /* sukces, kupno, kropka statusu */
   --success-muted: #E5F6E9; /* tło statusu sukcesu */
   --success-muted-foreground: #12702C; /* tekst statusu sukcesu */
   --success-inverse: #7CDB98; /* ikona sukcesu w toaście */
+  /* warning */
   --warning: #E08A00; /* ostrzeżenie, kropka statusu */
   --warning-muted: #FFF4E0; /* tło ostrzeżenia, termin dziś */
   --warning-muted-foreground: #8A5300; /* tekst ostrzeżenia */
+  /* info */
   --info: #2F7BF6; /* informacja, kropka statusu */
   --info-muted: #EAF0FE; /* tło informacji */
   --info-muted-foreground: #2A4BA0; /* tekst informacji */
-  /* Ciemne powierzchnie (toast, pasek zaznaczenia) */
+  /* inverse */
   --primary-muted-foreground: #FFFFFFA3; /* drugorzędny tekst i ikony na ciemnym tle */
   --primary-accent: #FFFFFF1F; /* hover przycisku na ciemnym tle */
   --primary-accent-active: #FFFFFF33; /* przycisk na ciemnym tle po najechaniu (toast) */
   --primary-border: #FFFFFF29; /* separator na ciemnym tle */
-  /* Nawigacja (sidebar) */
+  /* overlay */
+  --scrim: #11111124; /* przyciemnienie pod dialogiem i szufladą */
+  /* sidebar */
   --sidebar: #F9F9F9; /* tło szyny i panelu */
   --sidebar-foreground: #666666; /* nieaktywne pozycje */
   --sidebar-primary: #FFFFFF; /* aktywna pozycja szyny (biały kafelek) */
@@ -76,13 +87,13 @@
   --sidebar-accent-foreground: #222222; /* tekst po najechaniu */
   --sidebar-border: #EEEFF2; /* linie w panelu */
   --sidebar-ring: #2F7BF6; /* focus w nawigacji */
-  /* Wykresy */
+  /* chart */
   --chart-1: #2F7BF6; /* seria 1 */
   --chart-2: #1FB34A; /* seria 2 */
   --chart-3: #E08A00; /* seria 3 */
   --chart-4: #8B5CF6; /* seria 4 */
   --chart-5: #E5484D; /* seria 5 */
-  /* Tagi i awatary */
+  /* tag */
   --tag-blue: #EAF0FE; /* tag: nowy formularz, rynek GPW, termin jutro */
   --tag-blue-foreground: #2A4BA0;
   --tag-green: #E5F6E9; /* tag: przydział, kupno */
@@ -98,6 +109,7 @@
   --tag-amber-accent: #E08A00; /* kropka tagu */
   --tag-red-accent: #E5484D; /* ikona tagu */
   --tag-violet-accent: #8B5CF6; /* kropka tagu */
+  /* avatar */
   --avatar-1: #FDE4D6; /* awatar 1, tekst: orange.700 */
   --avatar-2: #DCE6FE; /* awatar 2, tekst: blue.700 */
   --avatar-3: #E5F6E9; /* awatar 3, tekst: green.700 */
@@ -125,28 +137,27 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-strong: var(--input-strong);
-  --color-badge: var(--badge);
-  --color-tertiary-foreground: var(--tertiary-foreground);
-  --color-subtle-foreground: var(--subtle-foreground);
-  --color-disabled-foreground: var(--disabled-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-outline-hover: var(--outline-hover);
+  --color-badge: var(--badge);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-active: var(--accent-active);
+  --color-outline-hover: var(--outline-hover);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-strong: var(--input-strong);
   --color-ring: var(--ring);
   --color-ring-halo: var(--ring-halo);
   --color-ring-inverse: var(--ring-inverse);
-  --color-scrim: var(--scrim);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-highlight-muted: var(--highlight-muted);
@@ -172,6 +183,7 @@
   --color-primary-accent: var(--primary-accent);
   --color-primary-accent-active: var(--primary-accent-active);
   --color-primary-border: var(--primary-border);
+  --color-scrim: var(--scrim);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
