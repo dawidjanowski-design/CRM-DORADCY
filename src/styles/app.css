@@ -325,7 +325,7 @@
   .card{margin:8px 8px 8px 0}
   .page{padding:16px}
   .ph,.fbar{padding-left:16px}
-  .search .trunc{display:none}.search{width:auto}
+  .search .trunc{display:none}.search{width:32px;flex:none;padding:0;justify-content:center}
   .acc,.perms{min-width:640px}
   .ic-b:has(.acc),.ic-b:has(.perms){overflow-x:auto}
   .track{grid-auto-flow:row}

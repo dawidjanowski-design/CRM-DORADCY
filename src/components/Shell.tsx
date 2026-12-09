@@ -79,7 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
             title={phone ? 'Menu' : open ? 'Zwiń panel' : 'Pokaż panel'}><Icon name="sidebar" /></button>
         </span>
         <span className="ab-brand"><Brand /></span>
-        <button className="search" onClick={() => setCmd(true)} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+        <button className="search" onClick={() => setCmd(true)} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" aria-label="Szukaj modułów i akcji">
           <Icon name="search" size={14} /><span className="trunc">Szukaj…</span><span className="kbd">⌘K</span>
         </button>
         <span className="grow" />
