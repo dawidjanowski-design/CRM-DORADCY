@@ -2,7 +2,7 @@ import { WORDMARK } from '../data/brand'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useApp } from '../store'
-export type Tone = 'ok' | 'warn' | 'danger' | 'info' | 'plain'
+export type Tone = 'ok' | 'warn' | 'danger' | 'info' | 'violet' | 'plain'
 
 /* ---------- ikony Feather: pliki SVG z feather-main (src/assets/feather, licencja MIT) ----------
    Kreska skalowana tak, żeby po wyrenderowaniu miała ~1,75 px obok tekstu 13/500. */

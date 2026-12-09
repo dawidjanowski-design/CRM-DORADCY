@@ -696,3 +696,29 @@ ul.prof-roles .meta{line-height:17px}
   .ihr-bar>.vsw button{flex:1;justify-content:center}
   .ihr-bar>.vsw .ico{display:none}
 }
+
+/* ---------- Historia zdarzeń (audyt) ---------- */
+.hz-search{width:min(300px,100%)}
+.hz-sys{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:6px;background:var(--secondary);color:var(--tertiary-foreground)}
+.hz-sys.s24{width:24px;height:24px}
+.hz-sys.s32{width:32px;height:32px;border-radius:8px}
+.hz-day{display:flex;align-items:center;min-height:32px;padding:0 16px;background:var(--muted);border-bottom:1px solid var(--border);font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.hz-group .tr:last-child{border-bottom:1px solid var(--border)}
+.hz-group:last-child .tr:last-child{border-bottom:0}
+.hz-text{color:var(--tertiary-foreground)}
+.hz-text b{font-weight:600;color:var(--foreground)}
+.hz-foot{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-top:1px solid var(--border);font-size:12px}
+.hz-sentence{font-size:15px;line-height:22px;color:var(--tertiary-foreground)}
+.hz-sentence b{font-weight:600;color:var(--foreground)}
+@media (max-width:640px){
+  .hz-search{width:100%}
+  /* telefon: każde zdarzenie jako dwulinijkowa karta zamiast szerokiej tabeli */
+  .hz-tbl{min-width:0}
+  .hz-tbl .th{display:none}
+  .hz-tbl .tr.ihr-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"who who type" "text text text" "time mod mod";row-gap:4px;padding:12px 16px}
+  .hz-tbl .tr.ihr-row>*{padding:0}
+  .hz-c-who{grid-area:who}.hz-c-type{grid-area:type}.hz-c-time{grid-area:time;font-size:12px;color:var(--muted-foreground)}
+  .hz-c-mod{grid-area:mod;font-size:12px;padding-left:8px!important}.hz-c-chev{display:none!important}
+  .hz-c-text{grid-area:text}.hz-c-text .trunc{white-space:normal}
+  .hz-day{padding:0 16px}
+}

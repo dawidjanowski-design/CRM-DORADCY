@@ -60,6 +60,7 @@ a{color:inherit}
 .status.warn{background:var(--warning-muted);color:var(--warning-muted-foreground)}
 .status.danger{background:var(--destructive-muted);color:var(--destructive-muted-foreground)}
 .status.info{background:var(--info-muted);color:var(--info-muted-foreground)}
+.status.violet{background:var(--tag-violet);color:var(--tag-violet-foreground)}
 .status.plain::before{display:none}
 
 /* ---------- awatary (inicjały, pastelowe pary) ---------- */

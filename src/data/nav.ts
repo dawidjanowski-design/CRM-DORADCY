@@ -58,7 +58,7 @@ export const NAV_BOTTOM: NavSection[] = [
     { title: 'Rozwój', items: [i('Szkolenia', 'Kadry'), i('Szkolenia wstępne', 'Kadry'), i('Szkolenia wewnętrzne', 'Kadry'), i('Osoby szkolące', 'Kadry'), i('Rejestr licencji zawodowych', 'Kadry')] },
   ] },
   { id: 'it', label: 'IT', icon: 'settings', role: true, groups: [
-    { items: [i('Uprawnienia', 'IT', 'uprawnienia/wnioski'), i('Zgłoszenia IT', 'IT'), i('Rejestr Incydentów ICT', 'IT'), i('Parametry Systemowe', 'IT'), i('Workflow', 'IT'), i('Import z HR', 'IT', 'import-hr')] },
+    { items: [i('Uprawnienia', 'IT', 'uprawnienia/wnioski'), i('Zgłoszenia IT', 'IT'), i('Rejestr Incydentów ICT', 'IT'), i('Parametry Systemowe', 'IT'), i('Workflow', 'IT'), i('Import z HR', 'IT', 'import-hr'), i('Historia zdarzeń', 'IT', 'historia')] },
     { title: 'CBU', items: [i('CBU - Konta', 'IT', 'uprawnienia/osoby'), i('CBU - Profile dostępu', 'IT'), i('CBU - Role', 'IT', 'uprawnienia/role'), i('CBU - Systemy', 'IT'), i('CBU - Uprawnienia atomowe', 'IT'), i('CBU - Zasoby', 'IT', 'uprawnienia/zasoby')] },
   ] },
 ]
