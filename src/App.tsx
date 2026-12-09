@@ -7,6 +7,7 @@ import { Cbu, type View } from './screens/cbu/Cbu'
 import { Profil } from './screens/Profil'
 import { Home, ModulePage } from './screens/Placeholder'
 import { Transakcje } from './screens/Transakcje'
+import { ImportHr } from './screens/ImportHr'
 
 function Screen() {
   const { route } = useApp()
@@ -17,6 +18,7 @@ function Screen() {
   if (a === 'moje-dostepy') return <Cbu key="self" self view={b === 'wnioski' ? 'wnioski' : 'osoby'} />
   if (a === 'profil') return <Profil />
   if (a === 'transakcje') return <Transakcje />
+  if (a === 'import-hr') return <ImportHr />
   return <ModulePage path={route.path} />
 }
 

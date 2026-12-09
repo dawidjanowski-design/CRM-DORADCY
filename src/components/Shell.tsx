@@ -124,7 +124,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     <ul className="pgrp-in" {...(shut ? { inert: '' } : {})}>
                       {g.items.map(it => {
                         const r = itemRoute(current, it)
-                        const on = route.path === r
+                        const on = route.path === r || route.path.startsWith(r + '/')
                         return (
                           <li key={it.label}>
                             <a className={`nav ${on ? 'is-on' : ''}`} href={`#/${r}`} aria-current={on ? 'page' : undefined}
