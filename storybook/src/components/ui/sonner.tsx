@@ -21,7 +21,8 @@ const Toaster = (props: ToasterProps) => (
         toast: "flex min-h-11 w-auto max-w-[calc(100vw-16px)] items-center gap-2.5 rounded-xl bg-primary py-1.5 pr-1.5 pl-3.5 text-[13px] leading-5 text-primary-foreground shadow-[0_8px_24px_-6px_rgba(0,0,0,.35)] has-[[data-button]]:pr-1.5 [&:not(:has([data-button]))]:pr-4",
         title: "font-normal",
         description: "text-primary-muted-foreground",
-        icon: "flex",
+        // loader Sonnera ma position:absolute (środek rodzica): pudełko 16 px z relative trzyma go obok tekstu
+        icon: "relative flex size-4 shrink-0 items-center justify-center",
         actionButton: "h-8 rounded-lg bg-primary-accent px-3 font-medium text-primary-foreground hover:bg-primary-accent-active",
       },
     }}
