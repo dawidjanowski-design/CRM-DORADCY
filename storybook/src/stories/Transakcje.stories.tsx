@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { ContentCard, PageHeader } from '@/components/patterns'
+import { ContentCard, PageHeader, RowActions } from '@/components/patterns'
 import { cn } from '@/lib/utils'
 // te same dane co w prototypie (src/data/transactions.ts), żeby ekran nie rozjechał się z prototypem
 import { fmtDate, fmtMoney, page, type Tx } from '../../../src/data/transactions'
@@ -58,7 +58,7 @@ function FilterBar({ filtered }: { filtered?: boolean }) {
   )
 }
 
-function TxTable({ rows, selected = [] }: { rows: Tx[]; selected?: number[] }) {
+function TxTable({ rows, selected = [], menuAt }: { rows: Tx[]; selected?: number[]; menuAt?: number }) {
   const all = rows.length > 0 && selected.length === rows.length
   return (
     <Table>
@@ -72,10 +72,11 @@ function TxTable({ rows, selected = [] }: { rows: Tx[]; selected?: number[] }) {
         <TableHead className="text-right"><span className="inline-flex items-center gap-1 text-foreground"><Head><Calendar />Data rozliczenia</Head><ArrowDown className="size-3" /></span></TableHead>
         <TableHead><Head><FileText />ID transakcji</Head></TableHead>
         <TableHead className="text-right"><span className="inline-flex"><Head><Clock />Utworzono</Head></span></TableHead>
+        <TableHead className="w-11"><span className="sr-only">Akcje</span></TableHead>
       </TableRow></TableHeader>
       <TableBody>
         {rows.map((t, i) => (
-          <TableRow key={t.id} data-state={selected.includes(i) ? 'selected' : undefined}>
+          <TableRow key={t.id} className="group" data-state={selected.includes(i) ? 'selected' : undefined}>
             <TableCell className="pl-5"><Checkbox aria-label={`Zaznacz ${t.id}`} checked={selected.includes(i)} /></TableCell>
             <TableCell className="text-foreground">{t.client}</TableCell>
             <TableCell className="font-mono text-xs">{t.isin}</TableCell>
@@ -85,6 +86,7 @@ function TxTable({ rows, selected = [] }: { rows: Tx[]; selected?: number[] }) {
             <TableCell className="text-right tabular-nums">{fmtDate(t.settle)}</TableCell>
             <TableCell className="font-mono text-xs text-muted-foreground">{t.id}</TableCell>
             <TableCell className="text-right tabular-nums text-tertiary-foreground">{fmtDate(t.created)}</TableCell>
+            <TableCell className="px-2"><RowActions label={`${t.client}, ${t.id}`} defaultOpen={menuAt === i} /></TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -108,14 +110,14 @@ function Pager({ text }: { text: string }) {
   )
 }
 
-function Screen({ rows = ROWS, total = '134 588', selected, filtered, footer = '1–20 z 134 588' }: { rows?: Tx[]; total?: string; selected?: number[]; filtered?: boolean; footer?: string }) {
+function Screen({ rows = ROWS, total = '134 588', selected, filtered, footer = '1–20 z 134 588', menuAt }: { rows?: Tx[]; total?: string; selected?: number[]; filtered?: boolean; footer?: string; menuAt?: number }) {
   return (
     <ContentCard className="relative flex min-h-[calc(100vh-16px)] flex-col">
       <PageHeader icon={<TrendingUp />} title="Transakcje" meta={`${total} rekordów`}
         actions={<><Button variant="outline"><Upload />Importuj</Button><Button><Plus />Utwórz</Button></>} />
       <FilterBar filtered={filtered} />
       <div className="flex-1 overflow-x-auto">
-        <TxTable rows={rows} selected={selected} />
+        <TxTable rows={rows} selected={selected} menuAt={menuAt} />
         {rows.length === 0 && (
           <div className="flex flex-col items-center gap-1 px-6 py-14 text-center">
             <span className="mb-2 grid size-10 place-items-center rounded-xl bg-secondary text-tertiary-foreground"><Filter className="size-[18px]" /></span>
@@ -152,6 +154,12 @@ export const Lista: StoryObj = {
   name: 'Lista transakcji',
   parameters: { docs: { description: { story: 'Domyślny widok: „Tylko moje elementy”, sortowanie po dacie rozliczenia malejąco, 20 wierszy na stronę.' } } },
   render: () => <Screen />,
+}
+
+export const MenuWiersza: StoryObj = {
+  name: 'Menu akcji wiersza',
+  parameters: { docs: { description: { story: '`⋯` na końcu wiersza (widoczne po najechaniu): Podgląd, Edytuj, Usuń. Wzorzec: Wzorce → Akcje wiersza.' } } },
+  render: () => <Screen menuAt={2} />,
 }
 
 export const Zaznaczenie: StoryObj = {

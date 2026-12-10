@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { AlertCircle, ArrowLeft, Download, Inbox, Lock, Plus, RefreshCw, Upload, Users } from 'lucide-react'
+import { AlertCircle, ArrowLeft, Download, Inbox, Lock, Plus, RefreshCw, Trash2, Upload, Users } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { ContentCard, EmptyState, InsetCard, PageBody, PageHeader, PersonAvatar, StatTiles } from '@/components/patterns'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { ContentCard, EmptyState, InsetCard, PageBody, PageHeader, PersonAvatar, RowActions, StatTiles } from '@/components/patterns'
 
 /* Wzorce: kawałki, które wracają na każdym ekranie MS DOS. Kod w src/components/patterns.tsx. */
 const meta: Meta = { title: 'Wzorce', parameters: { layout: 'padded' } }
@@ -86,5 +87,56 @@ export const Strona: StoryObj = {
         </PageBody>
       </ContentCard>
     </div>
+  ),
+}
+
+const ACT_ROWS = [
+  { name: 'Jan Kolasa', id: '622200000000010', amount: '103,74 PLN' },
+  { name: 'Anna Wójcik', id: '622200000000009', amount: '1 012,50 PLN' },
+  { name: 'Piotr Nowak', id: '622200000000008', amount: '5 080,00 PLN' },
+  { name: 'Maria Zielińska', id: '622200000000007', amount: '10 374,00 PLN' },
+]
+
+export const AkcjeWiersza: StoryObj = {
+  name: 'Akcje wiersza (⋯)',
+  parameters: { docs: { description: { story: [
+    'Ostatnia kolumna tabeli (44 px) z przyciskiem `⋯`. Przycisk pojawia się po najechaniu na wiersz, przy fokusie i przy zaznaczonym wierszu; na ekranach dotykowych jest widoczny zawsze.',
+    'Menu: **Podgląd** (też Enter na wierszu albo klik w wiersz), **Edytuj**, separator, **Usuń** (też klawisz Delete) – zawsze z potwierdzeniem i z „Cofnij” w powiadomieniu. Prawy klik na wierszu otwiera to samo menu.',
+    'Wiersz tabeli dostaje klasę `group`, a w ostatniej komórce `<RowActions label=… onView onEdit onDelete />` z `src/components/patterns.tsx`. Najedź na wiersz, żeby zobaczyć przycisk.',
+  ].join('\n\n') } } },
+  render: () => (
+    <div className="max-w-3xl pb-40">
+      <InsetCard icon={<Users />} title="Transakcje" count={4}>
+        <Table>
+          <TableHeader><TableRow className="hover:bg-transparent"><TableHead>Klient</TableHead><TableHead>ID transakcji</TableHead><TableHead className="text-right">Wartość</TableHead><TableHead className="w-11"><span className="sr-only">Akcje</span></TableHead></TableRow></TableHeader>
+          <TableBody>
+            {ACT_ROWS.map((r, i) => (
+              <TableRow key={r.id} className="group">
+                <TableCell className="font-semibold">{r.name}</TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">{r.id}</TableCell>
+                <TableCell className="text-right tabular-nums">{r.amount}</TableCell>
+                <TableCell className="px-2"><RowActions label={`${r.name}, ${r.id}`} defaultOpen={i === 1} /></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </InsetCard>
+    </div>
+  ),
+}
+
+export const PotwierdzenieUsuniecia: StoryObj = {
+  name: 'Potwierdzenie usunięcia',
+  parameters: { docs: { description: { story: 'Po „Usuń” z menu wiersza: nazwa obiektu w treści, fokus na **Anuluj**, przycisk usuwania biały z czerwonym tekstem. Po usunięciu powiadomienie z akcją „Cofnij”.' } } },
+  render: () => (
+    <Dialog open>
+      <DialogContent showCloseButton={false} className="max-w-[420px]">
+        <DialogHeader>
+          <DialogTitle>Usunąć transakcję?</DialogTitle>
+          <DialogDescription>Transakcja <b className="font-semibold text-foreground tabular-nums">622200000000008</b> klienta Piotr Nowak na 5 080,00 PLN zniknie z listy. Przez chwilę możesz to cofnąć.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter><Button variant="outline" autoFocus>Anuluj</Button><Button variant="destructive"><Trash2 />Usuń transakcję</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
   ),
 }

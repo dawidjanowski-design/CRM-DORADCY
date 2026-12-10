@@ -1,6 +1,9 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Eye, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
 /* Wzorce MS DOS: powtarzalne kawałki ekranów z Figmy (plik ERP-UI), złożone z tokenów i komponentów shadcn.
    To przykład kompozycji, nie gotowa biblioteka: kopiuj i dostosowuj w aplikacji. */
@@ -86,5 +89,29 @@ export function EmptyState({ icon, title, hint, action }: { icon: React.ReactNod
       <span className="max-w-xs text-xs text-muted-foreground">{hint}</span>
       {action && <div className="mt-3">{action}</div>}
     </div>
+  )
+}
+
+/* Akcje wiersza „⋯”: ostatnia kolumna tabeli (44 px). Przycisk widać po najechaniu na wiersz, przy fokusie,
+   przy zaznaczonym wierszu i gdy menu jest otwarte; na ekranach dotykowych zawsze. Wiersz musi mieć klasę `group`.
+   Kolejność: Podgląd, Edytuj, (separator) Usuń. Usuń zawsze z potwierdzeniem. Prawy klik na wierszu otwiera to samo menu. */
+export function RowActions({ label, onView, onEdit, onDelete, defaultOpen }: {
+  label: string; onView?: () => void; onEdit?: () => void; onDelete?: () => void; defaultOpen?: boolean
+}) {
+  return (
+    <DropdownMenu defaultOpen={defaultOpen} modal={false}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label={`Akcje: ${label}`}
+          className="size-7 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 group-data-[state=selected]:opacity-100 data-[state=open]:bg-accent-active data-[state=open]:text-foreground data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100">
+          <MoreHorizontal />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onSelect={onView}><Eye />Podgląd<DropdownMenuShortcut>Enter</DropdownMenuShortcut></DropdownMenuItem>
+        <DropdownMenuItem onSelect={onEdit}><Pencil />Edytuj</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={onDelete}><Trash2 />Usuń<DropdownMenuShortcut>Del</DropdownMenuShortcut></DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

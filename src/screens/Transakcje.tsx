@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fmtDate, fmtMoney, page, PAGE, TOTAL, type Tx } from '../data/transactions'
-import { Icon, menuKeys, useDismiss } from '../components/ui'
-import { FilterPill } from '../components/Table'
+import { Dialog, Drawer, Icon, menuKeys, useDismiss } from '../components/ui'
+import { FilterPill, RowActions, type RowAction } from '../components/Table'
+import { useApp } from '../store'
 
 /* Tabela Transakcji 1:1 z wireframe'u (kolumny, akcje, filtry, zaznaczanie, paginacja)
    w stylu głównej tabeli Fieldnote. */
@@ -22,6 +23,11 @@ const ALL_TOTAL = 1_205_340   // wszystkie transakcje, bez „Tylko moje element
 const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')   // 6 730, nie 6730
 
 export function Transakcje() {
+  const { notify } = useApp()
+  const [menu, setMenu] = useState<{ id: string; at: { x: number; y: number } | null } | null>(null)
+  const [preview, setPreview] = useState<Tx | null>(null)
+  const [del, setDel] = useState<Tx | null>(null)
+  const [removed, setRemoved] = useState<Set<string>>(new Set())
   const [p, setP] = useState(0)
   const [mine, setMine] = useState(true)
   const [market, setMarket] = useState<string[]>([])
@@ -33,13 +39,13 @@ export function Transakcje() {
   useEffect(() => { first.current = false }, [])
 
   const cols = COLS.filter(c => !hidden.has(c.key))
-  const grid = { ['--cols' as string]: '44px ' + cols.map(c => c.width).join(' ') }
+  const grid = { ['--cols' as string]: '44px ' + cols.map(c => c.width).join(' ') + ' 44px' }
 
   const rows = useMemo(() => {
-    const r = page(p).filter(t => (!market.length || market.includes(t.market)) && (!dir.length || dir.includes(t.dir)))
+    const r = page(p).filter(t => !removed.has(t.id) && (!market.length || market.includes(t.market)) && (!dir.length || dir.includes(t.dir)))
     const c = COLS.find(x => x.key === sort.key)!
     return c.sort ? [...r].sort((a, b) => (sort.desc ? -1 : 1) * c.sort!(a, b)) : r
-  }, [p, market, dir, sort])
+  }, [p, market, dir, sort, removed])
 
   // łączna liczba zawężona proporcjonalnie przez filtry
   const base = mine ? TOTAL : ALL_TOTAL
@@ -67,9 +73,26 @@ export function Transakcje() {
     }
   }
 
+  // akcje pojedynczego wiersza: podgląd, edycja, usunięcie (z potwierdzeniem i cofnięciem)
+  const actions = (t: Tx): RowAction[] => [
+    { label: 'Podgląd', icon: 'eye', hint: 'Enter', onSelect: () => setPreview(t) },
+    { label: 'Edytuj', icon: 'edit-3', onSelect: () => notify(`Edycja transakcji ${t.id}: formularz jeszcze nie jest w prototypie`) },
+    { label: 'Usuń', icon: 'trash-2', danger: true, hint: 'Del', onSelect: () => setDel(t) },
+  ]
+  const remove = (t: Tx) => {
+    setDel(null); setPreview(null)
+    setRemoved(s => new Set(s).add(t.id))
+    notify(`Usunięto transakcję ${t.id}`, { label: 'Cofnij', run: () => setRemoved(s => { const n = new Set(s); n.delete(t.id); return n }) })
+  }
+  const menuFor = (t: Tx) => ({ open: menu?.id === t.id, at: menu?.id === t.id ? menu.at : null, onOpenChange: (v: boolean) => setMenu(v ? { id: t.id, at: null } : null) })
+
   const rowKey = (e: React.KeyboardEvent<HTMLDivElement>, t: Tx) => {
     const el = e.currentTarget
+    if (e.target !== el) return
     if (e.key === ' ') { e.preventDefault(); toggle(t.id) }
+    else if (e.key === 'Enter') { e.preventDefault(); setPreview(t) }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); setDel(t) }
+    else if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)) { e.preventDefault(); setMenu({ id: t.id, at: null }) }
     else if (e.key === 'ArrowDown') { e.preventDefault(); (el.nextElementSibling as HTMLElement)?.focus() }
     else if (e.key === 'ArrowUp') { e.preventDefault(); (el.previousElementSibling as HTMLElement)?.focus() }
   }
@@ -117,14 +140,17 @@ export function Transakcje() {
                   : <><Icon name={c.icon} />{c.label}</>}
               </div>
             ))}
+            <div role="columnheader" className="tact"><span className="sr-only">Akcje</span></div>
           </div>
           <div role="rowgroup">
             {rows.map((t, i) => (
               <div key={t.id} className={`tcols trow ${sel.has(t.id) ? 'sel' : ''} ${first.current ? 'row-enter' : ''}`} role="row" tabIndex={0} aria-selected={sel.has(t.id)}
                 style={{ ...grid, animationDelay: first.current ? `${100 + i * 24}ms` : undefined }}
-                onKeyDown={e => rowKey(e, t)}>
-                <div role="cell" className="tchk"><button className={`cbx ${sel.has(t.id) ? 'on' : ''}`} role="checkbox" aria-checked={sel.has(t.id)} aria-label={`Zaznacz ${t.id}`} tabIndex={-1} onClick={() => toggle(t.id)}><Icon name="check" size={12} /></button></div>
+                onKeyDown={e => rowKey(e, t)} onClick={() => setPreview(t)}
+                onContextMenu={e => { e.preventDefault(); setMenu({ id: t.id, at: { x: e.clientX, y: e.clientY } }) }}>
+                <div role="cell" className="tchk"><button className={`cbx ${sel.has(t.id) ? 'on' : ''}`} role="checkbox" aria-checked={sel.has(t.id)} aria-label={`Zaznacz ${t.id}`} tabIndex={-1} onClick={e => { e.stopPropagation(); toggle(t.id) }}><Icon name="check" size={12} /></button></div>
                 {cols.map(c => <div key={c.key} role="cell" className={c.num ? 'r-num' : ''}>{cell(t, c)}</div>)}
+                <div role="cell" className="tact" onClick={e => e.stopPropagation()}><RowActions label={`${t.client}, ${t.id}`} actions={actions(t)} {...menuFor(t)} /></div>
               </div>
             ))}
           </div>
@@ -145,7 +171,8 @@ export function Transakcje() {
       <ul className="tx-list" aria-label="Transakcje">
         {rows.map(t => (
           <li key={t.id} className="tx-item">
-            <div className="tx-l1"><span className="trunc tx-client">{t.client}</span><span className="num tx-amt">{fmtMoney(t.nominal)} <span className="dim">PLN</span></span></div>
+            <div className="tx-l1"><span className="trunc tx-client">{t.client}</span><span className="num tx-amt">{fmtMoney(t.nominal)} <span className="dim">PLN</span></span>
+              <RowActions label={`${t.client}, ${t.id}`} actions={actions(t)} open={menu?.id === 'm' + t.id} at={null} onOpenChange={v => setMenu(v ? { id: 'm' + t.id, at: null } : null)} /></div>
             <div className="tx-l2"><span className="trunc tx-meta num">{t.isin} · {fmtDate(t.settle)}</span><span className="tx-tags">{cell(t, COLS[2])}{cell(t, COLS[3])}</span></div>
           </li>
         ))}
@@ -158,6 +185,25 @@ export function Transakcje() {
           </li>
         )}
       </ul>
+
+      <Drawer open={!!preview} onClose={() => setPreview(null)} title={preview ? `Transakcja ${preview.id}` : 'Transakcja'} icon="trending-up"
+        footer={preview && <>
+          <button className="btn btn-secondary" onClick={() => notify(`Edycja transakcji ${preview.id}: formularz jeszcze nie jest w prototypie`)}><Icon name="edit-3" size={14} />Edytuj</button>
+          <span className="grow" />
+          <button className="btn btn-danger" onClick={() => setDel(preview)}><Icon name="trash-2" size={14} />Usuń</button>
+        </>}>
+        {preview && (
+          <dl className="kvi">
+            {COLS.map(c => <div key={c.key}><dt><Icon name={c.icon} size={14} />{c.label}</dt><dd>{cell(preview, c)}</dd></div>)}
+          </dl>
+        )}
+      </Drawer>
+
+      <Dialog open={!!del} onClose={() => setDel(null)} title="Usunąć transakcję?" width={420}
+        sub={del && <>Transakcja <b className="num">{del.id}</b> klienta {del.client} na {fmtMoney(del.nominal)} PLN zniknie z listy. Przez chwilę możesz to cofnąć.</>}
+        footer={<><button className="btn btn-secondary" data-autofocus onClick={() => setDel(null)}>Anuluj</button><button className="btn btn-danger" onClick={() => del && remove(del)}><Icon name="trash-2" size={14} />Usuń transakcję</button></>}>
+        {null}
+      </Dialog>
 
       <footer className="tfoot">
         <span className="num">{nf(from)}–{nf(to)} z {nf(total)}</span>

@@ -182,3 +182,18 @@
   .tx-tags{flex:none;display:flex;gap:6px}
   .tfoot{padding:0 8px 0 16px}
 }
+
+/* ---------- akcje wiersza „⋯” ---------- */
+.tcols>.tact{padding:0 6px!important;justify-content:center}
+.ract{color:var(--muted-foreground);opacity:0;transition:opacity 150ms ease-out,background-color 150ms ease-out}
+.trow:hover .ract,.trow:focus-visible .ract,.trow:focus-within .ract,.trow.sel .ract,.ract.on{opacity:1}
+.ract.on{background:var(--accent-active);color:var(--foreground)}
+@media (hover:none){.ract{opacity:1}}
+.rmenu{position:fixed;z-index:45;min-width:200px;transform-origin:top right}
+.rmenu.up{transform-origin:bottom right}
+.rm-sep{height:1px;margin:4px 6px;background:var(--border)}
+.fo.danger,.fo.danger>.ico{color:var(--destructive-muted-foreground)}
+@media (hover:hover){.fo.danger:not(:disabled):hover{background:var(--destructive-muted)}}
+.fo.danger:focus-visible{background:var(--destructive-muted)}
+.rm-k{margin-left:auto;font:inherit;font-size:11px;color:var(--muted-foreground)}
+.tx-l1 .ract{margin:-6px -8px -6px 0}
