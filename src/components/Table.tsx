@@ -73,7 +73,7 @@ export function FilterPill({ label, opts, selected, onChange, multi, allLabel, s
   )
 }
 
-/* ---------- akcje wiersza: „⋯” na końcu wiersza (widoczne po najechaniu, fokusie albo zaznaczeniu) ----------
+/* ---------- akcje wiersza: „⋯” na końcu każdego wiersza, zawsze widoczne ----------
    Menu w portalu (tabela ma overflow), przyklejone prawą krawędzią do przycisku, odwraca się w górę przy dole ekranu.
    Otwiera też prawy klik na wierszu (`at`) i klawisz menu kontekstowego. Usuwanie zawsze ostatnie, oddzielone kreską. */
 export type RowAction = { label: string; icon: string; onSelect: () => void; danger?: boolean; hint?: string }

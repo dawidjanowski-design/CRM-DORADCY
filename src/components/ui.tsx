@@ -171,7 +171,7 @@ export function Dialog({ open, onClose, title, sub, children, footer, width }: {
       <div className={`scrim dlg-scrim ${open ? 'open' : ''}`} onClick={onClose} aria-hidden="true" />
       <div ref={ref} className={`dlg ${open ? 'open' : ''}`} role="dialog" aria-modal="true" aria-label={title} aria-hidden={!open} style={width ? { width: `min(${width}px, calc(100vw - 16px))` } : undefined}>
         {open && <>
-          <div className="dlg-h"><h2>{title}</h2>{sub && <p className="muted" style={{ lineHeight: '20px' }}>{sub}</p>}</div>
+          <div className="dlg-h"><h2>{title}</h2>{sub && <p className="muted">{sub}</p>}</div>
           {children && <div className="dlg-b">{children}</div>}
           <div className="dlg-f">{footer}</div>
         </>}

@@ -158,7 +158,7 @@ export const Lista: StoryObj = {
 
 export const MenuWiersza: StoryObj = {
   name: 'Menu akcji wiersza',
-  parameters: { docs: { description: { story: '`⋯` na końcu wiersza (widoczne po najechaniu): Podgląd, Edytuj, Usuń. Wzorzec: Wzorce → Akcje wiersza.' } } },
+  parameters: { docs: { description: { story: '`⋯` na końcu każdego wiersza, zawsze widoczne: Podgląd, Edytuj, Usuń. Wzorzec: Wzorce → Akcje wiersza.' } } },
   render: () => <Screen menuAt={2} />,
 }
 

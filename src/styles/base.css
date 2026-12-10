@@ -173,9 +173,11 @@ button.r:focus-visible,a.r:focus-visible{outline:2px solid var(--ring);outline-o
   .dlg.open{scale:1;transition:opacity 150ms ease-out,scale 200ms var(--ease-out-soft),visibility 0s}
 }
 .dlg-h{padding:20px 20px 0;display:flex;flex-direction:column;gap:4px}
-.dlg-h h2{font-size:14px;line-height:20px;font-weight:600;color:var(--foreground)}
-.dlg-b{padding:16px 20px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:8px;border-top:1px solid var(--border)}
+.dlg-h h2{font-size:15px;line-height:20px;font-weight:600;color:var(--foreground)}
+.dlg-h p{line-height:20px}
+.dlg-b{padding:16px 20px 0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+/* modal: 20 px z każdej strony, między treścią a przyciskami też 20 */
+.dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:20px}
 
 /* ---------- toast: 4 px wcięcia + przyciski 8 → 12 ---------- */
 .toast{position:fixed;z-index:70;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 16px);padding:4px 4px 4px 12px;border-radius:12px;background:var(--primary);color:var(--primary-foreground);

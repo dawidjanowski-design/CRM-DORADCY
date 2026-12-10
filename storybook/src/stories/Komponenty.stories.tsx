@@ -164,7 +164,27 @@ export const Okno: StoryObj = {
           <DialogTitle>Odebrać dostęp?</DialogTitle>
           <DialogDescription>Marta Wilczek straci dostęp „Odczyt · Raport POK”. Zmiana trafi do dziennika uprawnień.</DialogDescription>
         </DialogHeader>
-        <DialogFooter><Button variant="ghost">Anuluj</Button><Button>Odbierz dostęp</Button></DialogFooter>
+        <DialogFooter><Button variant="outline">Anuluj</Button><Button>Odbierz dostęp</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+}
+
+export const OknoFormularz: StoryObj = {
+  name: 'Dialog z formularzem',
+  parameters: { docs: { description: { story: 'Modal: 20 px odstępu z każdej strony i 20 px między nagłówkiem, treścią a przyciskami. Tytuł 15/600, opis 13/20 w `muted-foreground`. Przyciski po prawej: najpierw outline, na końcu główny.' } } },
+  render: () => (
+    <Dialog open>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Edytuj transakcję</DialogTitle>
+          <DialogDescription>Transakcja 622200000000008 · Piotr Nowak. Zmiana trafi do historii zdarzeń.</DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4">
+          <div className="grid gap-1.5"><Label htmlFor="d-kw">Wartość nominalna (PLN)</Label><Input id="d-kw" defaultValue="5 080,00" /></div>
+          <div className="grid gap-1.5"><Label htmlFor="d-dt">Data rozliczenia</Label><Input id="d-dt" defaultValue="11.08.2026" /></div>
+        </div>
+        <DialogFooter><Button variant="outline">Anuluj</Button><Button>Zapisz zmiany</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   ),

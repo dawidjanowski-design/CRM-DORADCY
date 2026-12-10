@@ -100,9 +100,9 @@ const ACT_ROWS = [
 export const AkcjeWiersza: StoryObj = {
   name: 'Akcje wiersza (⋯)',
   parameters: { docs: { description: { story: [
-    'Ostatnia kolumna tabeli (44 px) z przyciskiem `⋯`. Przycisk pojawia się po najechaniu na wiersz, przy fokusie i przy zaznaczonym wierszu; na ekranach dotykowych jest widoczny zawsze.',
+    'Ostatnia kolumna tabeli (44 px) z przyciskiem `⋯`. Przycisk jest widoczny zawsze, w każdym wierszu; po najechaniu na wiersz ikona ciemnieje.',
     'Menu: **Podgląd** (też Enter na wierszu albo klik w wiersz), **Edytuj**, separator, **Usuń** (też klawisz Delete) – zawsze z potwierdzeniem i z „Cofnij” w powiadomieniu. Prawy klik na wierszu otwiera to samo menu.',
-    'Wiersz tabeli dostaje klasę `group`, a w ostatniej komórce `<RowActions label=… onView onEdit onDelete />` z `src/components/patterns.tsx`. Najedź na wiersz, żeby zobaczyć przycisk.',
+    'Wiersz tabeli dostaje klasę `group`, a w ostatniej komórce `<RowActions label=… onView onEdit onDelete />` z `src/components/patterns.tsx`.',
   ].join('\n\n') } } },
   render: () => (
     <div className="max-w-3xl pb-40">
@@ -127,7 +127,7 @@ export const AkcjeWiersza: StoryObj = {
 
 export const PotwierdzenieUsuniecia: StoryObj = {
   name: 'Potwierdzenie usunięcia',
-  parameters: { docs: { description: { story: 'Po „Usuń” z menu wiersza: nazwa obiektu w treści, fokus na **Anuluj**, przycisk usuwania biały z czerwonym tekstem. Po usunięciu powiadomienie z akcją „Cofnij”.' } } },
+  parameters: { docs: { description: { story: 'Po „Usuń” z menu wiersza. Modal ma 20 px odstępu z każdej strony i 20 px między treścią a przyciskami. Tytuł 15/600, opis 13 px. Nazwa obiektu w treści, fokus na **Anuluj**, przycisk usuwania biały z czerwonym tekstem. Po usunięciu powiadomienie z akcją „Cofnij”.' } } },
   render: () => (
     <Dialog open>
       <DialogContent showCloseButton={false} className="max-w-[420px]">

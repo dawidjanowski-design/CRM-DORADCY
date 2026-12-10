@@ -92,8 +92,8 @@ export function EmptyState({ icon, title, hint, action }: { icon: React.ReactNod
   )
 }
 
-/* Akcje wiersza „⋯”: ostatnia kolumna tabeli (44 px). Przycisk widać po najechaniu na wiersz, przy fokusie,
-   przy zaznaczonym wierszu i gdy menu jest otwarte; na ekranach dotykowych zawsze. Wiersz musi mieć klasę `group`.
+/* Akcje wiersza „⋯”: ostatnia kolumna tabeli (44 px), przycisk zawsze widoczny w każdym wierszu.
+   Po najechaniu na wiersz ikona ciemnieje (wiersz z klasą `group`), otwarte menu ma tło `accent-active`.
    Kolejność: Podgląd, Edytuj, (separator) Usuń. Usuń zawsze z potwierdzeniem. Prawy klik na wierszu otwiera to samo menu. */
 export function RowActions({ label, onView, onEdit, onDelete, defaultOpen }: {
   label: string; onView?: () => void; onEdit?: () => void; onDelete?: () => void; defaultOpen?: boolean
@@ -102,7 +102,7 @@ export function RowActions({ label, onView, onEdit, onDelete, defaultOpen }: {
     <DropdownMenu defaultOpen={defaultOpen} modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={`Akcje: ${label}`}
-          className="size-7 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 group-data-[state=selected]:opacity-100 data-[state=open]:bg-accent-active data-[state=open]:text-foreground data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100">
+          className="size-7 text-muted-foreground group-hover:text-foreground data-[state=open]:bg-accent-active data-[state=open]:text-foreground">
           <MoreHorizontal />
         </Button>
       </DropdownMenuTrigger>

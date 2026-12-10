@@ -185,10 +185,9 @@
 
 /* ---------- akcje wiersza „⋯” ---------- */
 .tcols>.tact{padding:0 6px!important;justify-content:center}
-.ract{color:var(--muted-foreground);opacity:0;transition:opacity 150ms ease-out,background-color 150ms ease-out}
-.trow:hover .ract,.trow:focus-visible .ract,.trow:focus-within .ract,.trow.sel .ract,.ract.on{opacity:1}
+.ract{color:var(--muted-foreground);transition:background-color 150ms ease-out,color 150ms ease-out}
+@media (hover:hover){.trow:hover .ract{color:var(--foreground)}}
 .ract.on{background:var(--accent-active);color:var(--foreground)}
-@media (hover:none){.ract{opacity:1}}
 .rmenu{position:fixed;z-index:45;min-width:200px;transform-origin:top right}
 .rmenu.up{transform-origin:bottom right}
 .rm-sep{height:1px;margin:4px 6px;background:var(--border)}
