@@ -5,7 +5,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { ContentCard, EmptyState, InsetCard, PageBody, PageHeader, PersonAvatar, RowActions, StatTiles } from '@/components/patterns'
+import { BulkActions, ContentCard, EmptyState, FilterPill, InsetCard, KeyValueList, PageBody, PageHeader, PersonAvatar, RowActions, StatTiles } from '@/components/patterns'
+import { useState } from 'react'
+import { Columns3, FileText, Globe, Hash, Repeat, User, X, Zap } from 'lucide-react'
 
 /* Wzorce: kawałki, które wracają na każdym ekranie MS DOS. Kod w src/components/patterns.tsx. */
 const meta: Meta = { title: 'Wzorce', parameters: { layout: 'padded' } }
@@ -138,5 +140,73 @@ export const PotwierdzenieUsuniecia: StoryObj = {
         <DialogFooter><Button variant="outline" autoFocus>Anuluj</Button><Button variant="destructive"><Trash2 />Usuń transakcję</Button></DialogFooter>
       </DialogContent>
     </Dialog>
+  ),
+}
+
+export const Filtry: StoryObj = {
+  name: 'Filtr „Etykieta | Wartość”',
+  parameters: { docs: { description: { story: [
+    'Pasek filtrów nad tabelą: przełącznik „Tylko moje”, kreska, pigułki filtrów, potem przyciski ghost (Szybki filtr, Zaawansowany filtr), „Wyczyść” gdy coś jest aktywne, a po prawej „Wybierz kolumny”.',
+    'Pigułka: lewa część to etykieta, prawa to wartość („Dowolny”, nazwa opcji albo „2 wybrane”). Menu z wyszukiwaniem i licznikami; `multi` zostawia menu otwarte i ma „Wyczyść” na dole. Komponent: `FilterPill` w `patterns.tsx` (Popover + Command).',
+  ].join('\n\n') } } },
+  render: () => {
+    const [rynek, setRynek] = useState<string[]>(['OTC'])
+    const [kier, setKier] = useState<string[]>([])
+    const [okres, setOkres] = useState<string[]>(['7'])
+    return (
+      <div className="pb-72">
+        <div className="flex max-w-4xl flex-wrap items-center gap-2 rounded-xl bg-card py-2.5 pr-3 pl-5 shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
+          <Button variant="outline" size="sm" className="border-highlight-border bg-highlight-muted text-highlight-foreground hover:bg-highlight-muted-hover">Tylko moje elementy<X /></Button>
+          <span className="mx-1 h-4 w-px bg-border" />
+          <FilterPill label="Rynek" multi value={rynek} onChange={setRynek} defaultOpen
+            options={[{ value: 'WSE Cat', label: 'WSE Cat', count: 11 }, { value: 'Catalyst', label: 'Catalyst', count: 5 }, { value: 'OTC', label: 'OTC', count: 4 }]} />
+          <FilterPill label="Kierunek" multi value={kier} onChange={setKier} search={false}
+            options={[{ value: 'Kupno', label: 'Kupno', count: 12 }, { value: 'Sprzedaż', label: 'Sprzedaż', count: 8 }]} />
+          <FilterPill label="Okres" value={okres} onChange={setOkres} search={false}
+            options={[{ value: 'dzis', label: 'Dzisiaj' }, { value: '7', label: 'Ostatnie 7 dni' }, { value: '30', label: 'Ostatnie 30 dni' }]} />
+          <Button variant="ghost" size="sm"><Zap />Szybki filtr</Button>
+          {(rynek.length > 0 || kier.length > 0) && <Button variant="ghost" size="sm" onClick={() => { setRynek([]); setKier([]) }}><X />Wyczyść</Button>}
+          <span className="grow" />
+          <Button variant="ghost" size="sm"><Columns3 />Wybierz kolumny</Button>
+        </div>
+      </div>
+    )
+  },
+}
+
+export const PasekMasowy: StoryObj = {
+  name: 'Pasek akcji masowych',
+  parameters: { docs: { description: { story: 'Pojawia się nad stopką tabeli, gdy zaznaczono choć jeden wiersz; Esc albo „×” odznacza wszystko. Akcje dotyczą zaznaczonych wierszy, „Usuń” zawsze ostatnie, na czerwono i z potwierdzeniem. Komponent: `BulkActions`.' } } },
+  render: () => (
+    <div className="flex flex-col items-start gap-4">
+      <BulkActions count={3} />
+      <BulkActions count={1}>
+        <button className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-primary-foreground hover:bg-primary-accent [&>svg]:size-3.5"><Download />Eksportuj</button>
+      </BulkActions>
+    </div>
+  ),
+}
+
+export const KluczWartosc: StoryObj = {
+  name: 'Lista klucz–wartość',
+  parameters: { docs: { description: { story: 'Pola w szufladach szczegółów i podglądach: etykieta 12 px `muted-foreground` (150 px), wartość 13 px `foreground`, wiersze 40 px. Puste wartości jako „—” w `muted-foreground`. Komponent: `KeyValueList`.' } } },
+  render: () => (
+    <div className="max-w-md">
+      <InsetCard icon={<Hash />} title="Szczegóły zdarzenia">
+        <KeyValueList items={[
+          ['ID zdarzenia', <span className="font-mono text-xs">EV-20261209-0192</span>],
+          ['Obiekt', 'Konto · Karolina Mazur'],
+          ['Podstawa', 'Wniosek WN-2026-0418'],
+          ['Status', <Badge variant="success" dot>Zapisano</Badge>],
+          ['Adres IP', <span className="tabular-nums">10.12.4.31</span>],
+          ['Uwagi', <span className="text-muted-foreground">—</span>],
+        ]} />
+      </InsetCard>
+      <div className="mt-4">
+        <InsetCard icon={<FileText />} title="Transakcja z ikonami etykiet">
+          <KeyValueList items={[[<><User />Klient</>, 'Piotr Nowak'], [<><Hash />ISIN</>, <span className="font-mono text-xs">PLGHLLT00184</span>], [<><Repeat />Kierunek</>, 'Kupno'], [<><Globe />Rynek</>, 'Catalyst']]} />
+        </InsetCard>
+      </div>
+    </div>
   ),
 }

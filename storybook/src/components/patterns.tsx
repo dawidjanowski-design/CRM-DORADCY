@@ -1,7 +1,10 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Eye, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
+import { Check, ChevronDown, Download, Eye, GitMerge, MoreHorizontal, Pencil, Trash2, X } from 'lucide-react'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { WORDMARK } from '../../../src/data/brand'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
@@ -113,5 +116,117 @@ export function RowActions({ label, onView, onEdit, onDelete, defaultOpen }: {
         <DropdownMenuItem variant="destructive" onSelect={onDelete}><Trash2 />Usuń<DropdownMenuShortcut>Del</DropdownMenuShortcut></DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+/* ---------- Filtr „Etykieta | Wartość ⌄” ----------
+   Pigułka nad tabelą. Klik otwiera listę z wyszukiwaniem (Popover + Command), opcje z licznikami.
+   `multi`: checkboxy, menu zostaje otwarte, na dole „Wyczyść”. Bez `multi`: jedna opcja, menu się zamyka.
+   Aktywny filtr ma tło `highlight-muted`; nieaktywny pokazuje „Dowolny” / „Wszystkie”. */
+export type FilterOption = { value: string; label: string; count?: number; lead?: React.ReactNode }
+export function FilterPill({ label, options, value, onChange, multi, allLabel = 'Dowolny', defaultOpen, search = true }: {
+  label: string; options: FilterOption[]; value: string[]; onChange: (v: string[]) => void; multi?: boolean; allLabel?: string; defaultOpen?: boolean; search?: boolean
+}) {
+  const [open, setOpen] = React.useState(!!defaultOpen)
+  const on = value.length > 0
+  const shown = !on ? allLabel : value.length === 1 ? options.find(o => o.value === value[0])?.label : `${value.length} wybrane`
+  const pick = (v: string) => {
+    if (!multi) { onChange([v]); setOpen(false); return }
+    onChange(value.includes(v) ? value.filter(x => x !== v) : [...value, v])
+  }
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button className={cn('inline-flex h-7 items-stretch overflow-hidden rounded-lg border text-[13px] font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-ring-halo',
+          on ? 'border-highlight-border bg-highlight-muted text-highlight-foreground hover:bg-highlight-muted-hover' : 'border-border bg-card text-foreground hover:bg-outline-hover')}>
+          <span className={cn('flex items-center border-r px-2.5', on ? 'border-highlight-border' : 'border-border text-tertiary-foreground')}>{label}</span>
+          <span className="flex items-center gap-1 px-2">{shown}{multi && value.length > 1 && <span className="rounded-full bg-highlight px-1.5 text-[11px] leading-4 text-primary-foreground">{value.length}</span>}<ChevronDown className="size-3.5 opacity-70" /></span>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-60">
+        <Command>
+          {search && <CommandInput placeholder={`Szukaj: ${label.toLowerCase()}`} className="h-9 text-[13px]" wrapperClassName="h-9 px-2.5" />}
+          <CommandList>
+            <CommandEmpty>Nic nie pasuje</CommandEmpty>
+            <CommandGroup heading={label}>
+              {options.map(o => {
+                const sel = value.includes(o.value)
+                return (
+                  <CommandItem key={o.value} value={o.label} onSelect={() => pick(o.value)} role={multi ? 'menuitemcheckbox' : 'menuitemradio'} aria-checked={sel}>
+                    {multi
+                      ? <span className={cn('grid size-3.5 place-items-center rounded-[4px] shadow-[inset_0_0_0_1px_var(--input-strong)]', sel && 'bg-highlight shadow-none')}>{sel && <Check className="size-2.5 text-primary-foreground" strokeWidth={3} />}</span>
+                      : <span className={cn('size-3.5 rounded-full shadow-[inset_0_0_0_1px_var(--input-strong)]', sel && 'shadow-[inset_0_0_0_4px_var(--highlight)]')} />}
+                    {o.lead}<span className="min-w-0 flex-1 truncate">{o.label}</span>
+                    {o.count !== undefined && <span className="text-xs tabular-nums text-muted-foreground">{o.count}</span>}
+                  </CommandItem>
+                )
+              })}
+            </CommandGroup>
+          </CommandList>
+          {multi && (
+            <div className="mt-1 flex h-9 items-center border-t border-border px-2.5 text-xs text-muted-foreground">
+              <span>{value.length ? `Wybrano: ${value.length}` : 'Wszystkie'}</span>
+              <button className="ml-auto rounded-md px-2 py-1 font-medium text-foreground hover:bg-accent disabled:text-disabled-foreground disabled:hover:bg-transparent" disabled={!value.length} onClick={() => onChange([])}>Wyczyść</button>
+            </div>
+          )}
+        </Command>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+/* ---------- Pasek akcji masowych ----------
+   Ciemna pigułka nad stopką tabeli, widoczna tylko gdy coś jest zaznaczone. Liczba, „×” (odznacz, też Esc),
+   akcje, separator, „Usuń” na czerwono. W aplikacji: pozycja absolute w karcie tabeli, bottom 56 px. */
+export function BulkActions({ count, className, children }: { count: number; className?: string; children?: React.ReactNode }) {
+  const a = 'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-primary-accent [&>svg]:size-3.5'
+  const word = count === 1 ? 'zaznaczona' : count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14) ? 'zaznaczone' : 'zaznaczonych'
+  return (
+    <div className={cn('inline-flex items-center gap-0.5 rounded-xl bg-primary p-1 shadow-[0_8px_24px_-6px_rgba(0,0,0,.35)]', className)} role="toolbar" aria-label="Akcje na zaznaczonych">
+      <span className="px-2.5 text-[13px] text-primary-muted-foreground"><b className="font-semibold text-primary-foreground tabular-nums">{count}</b> {word}</span>
+      <button className={a} aria-label="Odznacz wszystkie (Esc)"><X /></button>
+      <span className="mx-1 h-4 w-px bg-primary-border" />
+      {children ?? <>
+        <button className={a}><Pencil />Masowa aktualizacja</button>
+        <button className={a}><GitMerge />Połącz duplikaty</button>
+        <button className={a}><Download />Eksportuj</button>
+        <span className="mx-1 h-4 w-px bg-primary-border" />
+        <button className={cn(a, 'text-destructive-inverse')}><Trash2 />Usuń</button>
+      </>}
+    </div>
+  )
+}
+
+/* ---------- Lista klucz–wartość ----------
+   Pola w szufladach szczegółów i podglądach: etykieta `muted-foreground` po lewej (150 px), wartość `foreground`.
+   Wiersze 40 px, kreska `border` między nimi. Zwykle w karcie inset. */
+export function KeyValueList({ items, labelWidth = 150, className }: { items: [React.ReactNode, React.ReactNode][]; labelWidth?: number; className?: string }) {
+  return (
+    <dl className={cn('m-0 flex flex-col', className)}>
+      {items.map(([k, v], i) => (
+        <div key={i} className="grid min-h-10 items-center gap-3 border-b border-border px-3 py-2 last:border-b-0" style={{ gridTemplateColumns: `${labelWidth}px minmax(0,1fr)` }}>
+          <dt className="flex items-center gap-2 text-xs text-muted-foreground [&>svg]:size-3.5 [&>svg]:text-subtle-foreground">{k}</dt>
+          <dd className="m-0 flex min-w-0 items-center gap-2 text-[13px] text-foreground">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/* ---------- Logo ---------- */
+export function Wordmark({ width = 112, className }: { width?: number; className?: string }) {
+  return (
+    <svg className={className} width={width} height={width * 17 / 112} viewBox="0 0 112 17" role="img" aria-label="Michael / Ström Dom Maklerski">
+      {WORDMARK.map((d, i) => <path key={i} d={d} fill="currentColor" />)}
+    </svg>
+  )
+}
+
+export function MicrosoftMark({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+      <rect width="7.5" height="7.5" fill="#F25022" /><rect x="8.5" width="7.5" height="7.5" fill="#7FBA00" />
+      <rect y="8.5" width="7.5" height="7.5" fill="#00A4EF" /><rect x="8.5" y="8.5" width="7.5" height="7.5" fill="#FFB900" />
+    </svg>
   )
 }

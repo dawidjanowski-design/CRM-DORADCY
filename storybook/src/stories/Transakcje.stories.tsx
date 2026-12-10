@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { ContentCard, PageHeader, RowActions } from '@/components/patterns'
+import { BulkActions, ContentCard, FilterPill, PageHeader, RowActions } from '@/components/patterns'
 import { cn } from '@/lib/utils'
 // te same dane co w prototypie (src/data/transactions.ts), żeby ekran nie rozjechał się z prototypem
 import { fmtDate, fmtMoney, page, type Tx } from '../../../src/data/transactions'
@@ -30,25 +30,14 @@ const Direction = ({ dir }: { dir: Tx['dir'] }) => dir === 'Kupno'
   ? <Badge variant="green"><ArrowDownLeft className="text-tag-green-accent" />Kupno</Badge>
   : <Badge variant="red"><ArrowUpRight className="text-tag-red-accent" />Sprzedaż</Badge>
 
-/* Pigułka filtra „Etykieta | Wartość ⌄” (w prototypie FilterPill z menu) */
-function Pill({ label, value, on }: { label: string; value: string; on?: boolean }) {
-  return (
-    <button className={cn('inline-flex h-7 items-stretch overflow-hidden rounded-lg border text-[13px] font-medium',
-      on ? 'border-highlight-border bg-highlight-muted text-highlight-foreground' : 'border-border bg-card text-foreground')}>
-      <span className={cn('flex items-center border-r px-2.5', on ? 'border-highlight-border' : 'border-border text-tertiary-foreground')}>{label}</span>
-      <span className="flex items-center gap-1 px-2">{value}<ChevronDown className="size-3.5 opacity-70" /></span>
-    </button>
-  )
-}
-
 function FilterBar({ filtered }: { filtered?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-border py-2.5 pr-3 pl-5" role="toolbar" aria-label="Filtry">
       <button className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-highlight-border bg-highlight-muted pr-2 pl-2.5 text-[13px] font-medium text-highlight-foreground">
         Tylko moje elementy<X className="size-3.5 opacity-80" /></button>
       <span className="mx-1 h-4 w-px bg-border" />
-      <Pill label="Rynek" value={filtered ? 'OTC' : 'Dowolny'} on={filtered} />
-      <Pill label="Kierunek" value={filtered ? 'Sprzedaż' : 'Dowolny'} on={filtered} />
+      <FilterPill label="Rynek" multi value={filtered ? ['OTC'] : []} onChange={() => {}} options={[{ value: 'WSE Cat', label: 'WSE Cat' }, { value: 'Catalyst', label: 'Catalyst' }, { value: 'OTC', label: 'OTC' }]} />
+      <FilterPill label="Kierunek" multi value={filtered ? ['Sprzedaż'] : []} onChange={() => {}} search={false} options={[{ value: 'Kupno', label: 'Kupno' }, { value: 'Sprzedaż', label: 'Sprzedaż' }]} />
       <Button variant="ghost" size="sm"><Zap />Szybki filtr</Button>
       <Button variant="ghost" size="sm"><SlidersHorizontal />Zaawansowany filtr</Button>
       {filtered && <Button variant="ghost" size="sm"><X />Wyczyść</Button>}
@@ -127,26 +116,9 @@ function Screen({ rows = ROWS, total = '134 588', selected, filtered, footer = '
           </div>
         )}
       </div>
-      {selected && selected.length > 0 && <BulkBar count={selected.length} />}
+      {selected && selected.length > 0 && <BulkActions count={selected.length} className="fixed bottom-16 left-1/2 z-10 -translate-x-1/2" />}
       <Pager text={footer} />
     </ContentCard>
-  )
-}
-
-/* Pływający pasek akcji masowych nad stopką (w prototypie znika po Esc) */
-function BulkBar({ count }: { count: number }) {
-  const a = 'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-primary-foreground hover:bg-primary-accent [&>svg]:size-3.5'
-  return (
-    <div className="fixed bottom-16 left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-xl bg-primary p-1 shadow-lg" role="toolbar" aria-label="Akcje na zaznaczonych">
-      <span className="px-2.5 text-[13px] text-primary-muted-foreground"><b className="font-semibold text-primary-foreground tabular-nums">{count}</b> zaznaczone</span>
-      <button className={a} aria-label="Odznacz wszystkie (Esc)"><X /></button>
-      <span className="mx-1 h-4 w-px bg-primary-border" />
-      <button className={a}><Pencil />Masowa aktualizacja</button>
-      <button className={a}><GitMerge />Połącz duplikaty</button>
-      <button className={a}><Download />Eksportuj</button>
-      <span className="mx-1 h-4 w-px bg-primary-border" />
-      <button className={cn(a, 'text-destructive-inverse')}><Trash2 />Usuń</button>
-    </div>
   )
 }
 

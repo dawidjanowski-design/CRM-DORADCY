@@ -10,6 +10,19 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { Toggle } from '@/components/ui/toggle'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
+import { Spinner } from '@/components/ui/spinner'
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
+import { Toaster } from '@/components/ui/sonner'
+import { toast } from 'sonner'
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
+import { ArrowRight, Calendar, Clock, Columns3, Hash, LogOut, Settings, SlidersHorizontal, TrendingUp, User, UserCheck, Users } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 /* ---------- Button ---------- */
 export default { title: 'Komponenty' } satisfies Meta
@@ -225,5 +238,214 @@ export const Podpowiedz: StoryObj = {
       <TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label="Pobierz raport"><Download /></Button></TooltipTrigger>
       <TooltipContent>Pobierz raport CSV</TooltipContent>
     </Tooltip>
+  ),
+}
+
+/* ================= Formularze ================= */
+export const Lista_wyboru: StoryObj = {
+  name: 'Select',
+  parameters: { docs: { description: { story: 'Lista wyboru: 32 px jak Input, chevron `subtle-foreground`, menu z opcjami 32 px. Pusty stan pokazuje podpowiedź w `muted-foreground`.' } } },
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-4 pb-56">
+      <div className="grid gap-1.5"><Label>Rola</Label>
+        <Select defaultValue="doradca">
+          <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectGroup><SelectLabel>POK</SelectLabel><SelectItem value="asystent">Asystent POK</SelectItem><SelectItem value="doradca">Doradca klienta</SelectItem><SelectItem value="starszy">Starszy doradca klienta</SelectItem></SelectGroup>
+            <SelectSeparator />
+            <SelectGroup><SelectLabel>Centrala</SelectLabel><SelectItem value="compliance">Compliance</SelectItem><SelectItem value="admin">Administrator CBU</SelectItem></SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid gap-1.5"><Label>Dział</Label>
+        <Select><SelectTrigger className="w-full"><SelectValue placeholder="Wybierz dział" /></SelectTrigger>
+          <SelectContent><SelectItem value="pok">POK Warszawa</SelectItem><SelectItem value="rynki">Rynki</SelectItem></SelectContent></Select>
+      </div>
+      <div className="grid gap-1.5"><Label>Mały (filtry, tabele)</Label>
+        <Select defaultValue="20"><SelectTrigger size="sm" className="w-28"><SelectValue /></SelectTrigger>
+          <SelectContent><SelectItem value="20">20 / strona</SelectItem><SelectItem value="50">50 / strona</SelectItem><SelectItem value="100">100 / strona</SelectItem></SelectContent></Select>
+      </div>
+    </div>
+  ),
+}
+
+export const Pole_tekstowe: StoryObj = {
+  name: 'Textarea',
+  parameters: { docs: { description: { story: 'Pole wieloliniowe: tło `card`, 13/20, rośnie z treścią. Podpowiedź pod polem 12 px `muted-foreground`, błąd w `destructive-muted-foreground`.' } } },
+  render: () => (
+    <div className="flex max-w-md flex-col gap-5">
+      <div className="grid gap-1.5"><Label htmlFor="t1">Uzasadnienie wniosku</Label>
+        <Textarea id="t1" placeholder="Np. nowe stanowisko od 1 grudnia, potrzebny dostęp do Transakcji" />
+        <p className="text-xs text-muted-foreground">Przełożony zobaczy to w powiadomieniu.</p></div>
+      <div className="grid gap-1.5"><Label htmlFor="t2">Opis problemu</Label>
+        <Textarea id="t2" aria-invalid defaultValue="nie działa" />
+        <p className="text-xs text-destructive-muted-foreground">Opisz problem w co najmniej 20 znakach, żeby IT mogło pomóc.</p></div>
+    </div>
+  ),
+}
+
+export const Kod_SMS: StoryObj = {
+  name: 'Kod SMS (OTP)',
+  parameters: { docs: { description: { story: 'Kod jednorazowy przy logowaniu: 6 pól 40 × 44, cyfry 20 px. Wklejenie całego kodu wypełnia wszystkie pola, `autoComplete="one-time-code"` podpowiada kod z SMS-a na telefonie.' } } },
+  render: () => {
+    const [v, setV] = useState('482')
+    return (
+      <div className="grid max-w-sm gap-1.5">
+        <Label>Kod z SMS-a nr 12</Label>
+        <InputOTP maxLength={6} value={v} onChange={setV} inputMode="numeric" autoComplete="one-time-code">
+          <InputOTPGroup><InputOTPSlot index={0} /><InputOTPSlot index={1} /><InputOTPSlot index={2} /></InputOTPGroup>
+          <InputOTPSeparator />
+          <InputOTPGroup><InputOTPSlot index={3} /><InputOTPSlot index={4} /><InputOTPSlot index={5} /></InputOTPGroup>
+        </InputOTP>
+        <p className="text-xs text-muted-foreground">Kod jest ważny 5 minut. Nowy SMS unieważnia poprzedni kod.</p>
+      </div>
+    )
+  },
+}
+
+/* ================= Przyciski i oznaczenia ================= */
+export const Przelacznik: StoryObj = {
+  name: 'Toggle',
+  parameters: { docs: { description: { story: 'Przycisk włącz / wyłącz, np. „Tylko z problemami”, „Tylko moje elementy”. Włączony: tło `highlight-muted`, tekst `highlight-foreground`, pierścień `highlight-border`. Ma `aria-pressed`.' } } },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Toggle variant="outline" size="sm"><SlidersHorizontal />Tylko z problemami</Toggle>
+      <Toggle variant="outline" size="sm" defaultPressed><User />Tylko moje elementy</Toggle>
+      <Toggle aria-label="Pokaż kolumny"><Columns3 /></Toggle>
+      <Toggle defaultPressed aria-label="Pokaż kolumny"><Columns3 /></Toggle>
+    </div>
+  ),
+}
+
+export const Klawisz: StoryObj = {
+  name: 'Kbd',
+  parameters: { docs: { description: { story: 'Oznaczenie skrótu w wyszukiwarce, menu i podpowiedziach. Pokazuj tylko skróty, które naprawdę działają.' } } },
+  render: () => (
+    <div className="flex flex-col gap-4 text-[13px] text-tertiary-foreground">
+      <div className="flex flex-wrap items-center gap-3"><Kbd>⌘K</Kbd><Kbd>Ctrl K</Kbd><Kbd>Enter</Kbd><Kbd>Esc</Kbd><Kbd>Del</Kbd><Kbd>↵</Kbd><KbdGroup><Kbd>↑</Kbd><Kbd>↓</Kbd></KbdGroup></div>
+      <button className="flex h-8 w-80 items-center gap-2 rounded-lg border border-input bg-card px-2.5 text-muted-foreground shadow-xs"><Hash className="hidden" /><span className="flex-1 text-left">Szukaj…</span><Kbd>⌘K</Kbd></button>
+      <span className="flex items-center gap-2"><KbdGroup><Kbd>↑</Kbd><Kbd>↓</Kbd></KbdGroup>wybór<Kbd>↵</Kbd>otwórz<Kbd>Esc</Kbd>zamknij</span>
+      <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-3 py-2 text-primary-foreground">Na ciemnym tle<Kbd inverse>Esc</Kbd></span>
+    </div>
+  ),
+}
+
+export const Ladowanie: StoryObj = {
+  name: 'Spinner',
+  parameters: { docs: { description: { story: 'Ładowanie w przycisku: spinner zamiast ikony, przycisk `disabled`, etykieta mówi co się dzieje. Samodzielny spinner tylko przy krótkich operacjach; przy ładowaniu tabel szkielet wierszy.' } } },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button disabled><Spinner />Sprawdzamy kod…</Button>
+      <Button variant="outline" disabled><Spinner />Eksportuję…</Button>
+      <span className="flex items-center gap-2 text-[13px] text-muted-foreground"><Spinner />Przekierowujemy do Microsoft</span>
+    </div>
+  ),
+}
+
+export const Paginacja: StoryObj = {
+  name: 'Pagination',
+  parameters: { docs: { description: { story: 'Stopka tabeli: zakres po lewej („1–20 z 134 588”), strony po prawej. Bieżąca strona na tle `accent-active`. Zawsze pierwsze trzy, sąsiednie i ostatnia; reszta jako „…”.' } } },
+  render: () => (
+    <div className="flex h-11 max-w-3xl items-center gap-3 rounded-xl border border-border bg-card pr-3 pl-5 text-xs text-tertiary-foreground">
+      <span className="tabular-nums">1–20 z 134 588</span>
+      <Pagination className="mx-0 ml-auto w-auto">
+        <PaginationContent className="gap-0.5">
+          <PaginationItem><PaginationPrevious href="#" aria-disabled className="pointer-events-none opacity-40" /></PaginationItem>
+          <PaginationItem><PaginationLink href="#" isActive>1</PaginationLink></PaginationItem>
+          <PaginationItem><PaginationLink href="#">2</PaginationLink></PaginationItem>
+          <PaginationItem><PaginationLink href="#">3</PaginationLink></PaginationItem>
+          <PaginationItem><PaginationEllipsis /></PaginationItem>
+          <PaginationItem><PaginationLink href="#">6 730</PaginationLink></PaginationItem>
+          <PaginationItem><PaginationNext href="#" /></PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    </div>
+  ),
+}
+
+/* ================= Nakładki ================= */
+export const Powiadomienie: StoryObj = {
+  name: 'Toast',
+  parameters: { layout: 'fullscreen', docs: { description: { story: 'Ciemna pigułka na dole ekranu, jedna naraz, znika po 5 s. Po usunięciu zawsze akcja „Cofnij”. `<Toaster />` raz w aplikacji, wywołanie `toast(...)`.' } } },
+  render: () => {
+    useEffect(() => { const t = setTimeout(() => toast('Usunięto transakcję 622200000000008', { action: { label: 'Cofnij', onClick: () => toast.success('Przywrócono transakcję') }, duration: 600000 }), 50); return () => clearTimeout(t) }, [])
+    return (
+      <div className="flex min-h-[320px] flex-wrap items-start gap-2 p-6">
+        <Button variant="outline" onClick={() => toast('Usunięto transakcję 622200000000008', { action: { label: 'Cofnij', onClick: () => toast.success('Przywrócono transakcję') } })}>Z akcją „Cofnij”</Button>
+        <Button variant="outline" onClick={() => toast.success('Zapisano zmiany w profilu')}>Sukces</Button>
+        <Button variant="outline" onClick={() => toast.error('Nie udało się wysłać wniosku. Spróbuj ponownie.')}>Błąd</Button>
+        <Button variant="outline" onClick={() => toast.loading('Eksportuję 1 248 wierszy…')}>W toku</Button>
+        <Toaster />
+      </div>
+    )
+  },
+}
+
+export const Menu: StoryObj = {
+  name: 'Dropdown menu',
+  parameters: { docs: { description: { story: 'Menu z akcjami (menu użytkownika) i menu z checkboxami („Wybierz kolumny”: menu zostaje otwarte po kliknięciu, kolumna Klient zawsze widoczna). Akcje wiersza: Wzorce → Akcje wiersza.' } } },
+  render: () => {
+    const [cols, setCols] = useState({ isin: true, kierunek: true, rynek: false, utworzono: true })
+    const toggle = (k: keyof typeof cols) => setCols(c => ({ ...c, [k]: !c[k] }))
+    return (
+      <div className="flex gap-6 pb-64">
+        <DropdownMenu modal={false} defaultOpen>
+          <DropdownMenuTrigger asChild><Button variant="ghost"><span className="grid size-6 place-items-center rounded-full bg-avatar-2 text-[10px] font-semibold text-avatar-2-foreground">MW</span>Marta Wilczek</Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-60">
+            <div className="flex items-center gap-2.5 px-2.5 py-2"><span className="grid size-8 place-items-center rounded-full bg-avatar-2 text-xs font-semibold text-avatar-2-foreground">MW</span>
+              <div className="min-w-0"><div className="truncate text-[13px] font-semibold text-foreground">Marta Wilczek</div><div className="truncate text-xs text-muted-foreground">Administrator CBU</div></div></div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem><User />Mój profil</DropdownMenuItem>
+            <DropdownMenuItem><UserCheck />Moje dostępy</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem><LogOut />Wyloguj</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="sm"><Columns3 />Wybierz kolumny</Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">Kolumny tabeli</DropdownMenuLabel>
+            <DropdownMenuCheckboxItem checked disabled>Klient<span className="ml-auto text-xs text-muted-foreground">zawsze</span></DropdownMenuCheckboxItem>
+            {(['isin', 'kierunek', 'rynek', 'utworzono'] as const).map(k => (
+              <DropdownMenuCheckboxItem key={k} checked={cols[k]} onCheckedChange={() => toggle(k)} onSelect={e => e.preventDefault()}>
+                {{ isin: 'Instrument (ISIN)', kierunek: 'Kierunek', rynek: 'Rynek', utworzono: 'Utworzono' }[k]}
+              </DropdownMenuCheckboxItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    )
+  },
+}
+
+export const Paleta: StoryObj = {
+  name: 'Command (⌘K)',
+  parameters: { docs: { description: { story: 'Paleta poleceń z paska górnego: ⌘K / Ctrl K. Szuka w modułach, ostatnio otwartych i akcjach. Strzałki wybierają, Enter otwiera, Esc zamyka. W aplikacji w oknie (`CommandDialog`) 620 px.' } } },
+  render: () => (
+    <Command className="max-w-[620px] shadow-[0_0_0_1px_rgba(0,0,0,.06),0_12px_32px_-8px_rgba(0,0,0,.16)]">
+      <CommandInput placeholder="Szukaj modułów, klientów i akcji…" />
+      <CommandList className="max-h-[392px] p-1">
+        <CommandEmpty>Nic nie znaleziono. Spróbuj innej nazwy albo numeru.</CommandEmpty>
+        <CommandGroup heading="Ostatnio otwarte">
+          <CommandItem><Clock />Transakcje<span className="text-xs text-muted-foreground">Sprzedaż</span><CommandShortcut>Otwórz ↵</CommandShortcut></CommandItem>
+          <CommandItem><Clock />Import z HR<span className="text-xs text-muted-foreground">IT</span></CommandItem>
+        </CommandGroup>
+        <CommandGroup heading="Moduły">
+          <CommandItem><Users />Klienci</CommandItem>
+          <CommandItem><TrendingUp />Zapisy na obligacje</CommandItem>
+          <CommandItem><Calendar />Kalendarz płatności</CommandItem>
+          <CommandItem><Settings />Parametry systemowe</CommandItem>
+        </CommandGroup>
+        <CommandGroup heading="Akcje">
+          <CommandItem><ArrowRight />Utwórz transakcję<CommandShortcut>Wykonaj ↵</CommandShortcut></CommandItem>
+          <CommandItem><ArrowRight />Złóż wniosek o dostęp</CommandItem>
+        </CommandGroup>
+      </CommandList>
+      <div className="flex h-10 items-center gap-3.5 border-t border-border px-4 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1"><KbdGroup><Kbd>↑</Kbd><Kbd>↓</Kbd></KbdGroup>wybór</span>
+        <span className="flex items-center gap-1"><Kbd>↵</Kbd>otwórz</span>
+        <span className="flex items-center gap-1"><Kbd>Esc</Kbd>zamknij</span>
+      </div>
+    </Command>
   ),
 }
