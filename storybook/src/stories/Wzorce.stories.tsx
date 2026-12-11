@@ -7,7 +7,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { BulkActions, ContentCard, EmptyState, FilterPill, InsetCard, KeyValueList, PageBody, PageHeader, PersonAvatar, RowActions, StatTiles } from '@/components/patterns'
 import { useState } from 'react'
-import { Columns3, FileText, Globe, Hash, Repeat, User, X, Zap } from 'lucide-react'
+import { BarChart2, Briefcase, Calendar, ChevronRight, Columns3, FileText, Globe, Hash, Layers, Mail, MapPin, Phone, Repeat, User, X, Zap } from 'lucide-react'
+import { CardNote, CompositionBar, DetailSection, FieldList, InlineAlert, MetricRow, RecordHeader, RecordTabs, RecordTile, Val } from '@/components/record'
 
 /* Wzorce: kawałki, które wracają na każdym ekranie MS DOS. Kod w src/components/patterns.tsx. */
 const meta: Meta = { title: 'Wzorce', parameters: { layout: 'padded' } }
@@ -207,6 +208,88 @@ export const KluczWartosc: StoryObj = {
           <KeyValueList items={[[<><User />Klient</>, 'Piotr Nowak'], [<><Hash />ISIN</>, <span className="font-mono text-xs">PLGHLLT00184</span>], [<><Repeat />Kierunek</>, 'Kupno'], [<><Globe />Rynek</>, 'Catalyst']]} />
         </InsetCard>
       </div>
+    </div>
+  ),
+}
+
+/* ---------- karta rekordu (klient, emitent, emisja): src/components/record.tsx ---------- */
+
+export const NaglowekRekordu: StoryObj = {
+  name: 'Karta rekordu: nagłówek',
+  parameters: { docs: { description: { story: 'Awatar 56 px (osoba) albo kafel 56 px (emitent, emisja). Nazwa 20/28 ze stanami, linia kontaktu 13 px z ikonami, podpis źródła 12 px. Na karcie emisji nad nazwą okruszek z emitentem. Komponent: `RecordHeader`.' } } },
+  render: () => (
+    <div className="flex max-w-3xl flex-col gap-6">
+      <RecordHeader lead={<span className="grid size-14 place-items-center rounded-full bg-avatar-3 text-[19px] font-semibold text-avatar-3-foreground">JK</span>} title="Jan Kowalski"
+        tags={<><Badge variant="success" dot>Rachunek aktywny</Badge><Badge variant="info" dot>Doradca Sprzedaż MIFID</Badge></>}
+        meta={[{ icon: <Phone />, text: '500 000 000' }, { icon: <Mail />, text: 'test@example.com' }, { icon: <User />, text: 'Doradca: Doradca Testowy' }]} />
+      <RecordHeader lead={<RecordTile icon={<Briefcase />} />} title="EMITENT ALFA" tags={<Badge>Import z Sidoma</Badge>}
+        meta={[{ icon: <MapPin />, text: 'Miejscowość: brak w rekordzie' }, { icon: <Hash />, text: 'NIP, KRS, LEI: brak w rekordzie' }]} sub="Opis rekordu: „import z Sidoma” · rekord 1 z 584" />
+      <RecordHeader lead={<RecordTile icon={<Layers />} tone="violet" />} crumb={<><Briefcase />EMITENT GAMMA<ChevronRight className="text-subtle-foreground" /><span className="text-muted-foreground">Emisje FIZ</span></>}
+        title="Seria XX0000000001" tags={<Badge variant="violet">Certyfikaty FIZ</Badge>} meta={[{ icon: <Hash />, text: 'ISIN XX0000000001' }, { icon: <Calendar />, text: 'Subskrypcja 05.12.2026 – 05.12.2026' }]} />
+    </div>
+  ),
+}
+
+export const Metryki: StoryObj = {
+  name: 'Karta rekordu: metryki',
+  parameters: { docs: { description: { story: 'Wszystkie liczby 20/28 semibold, etykieta i podpis 12/16. Komórki równej szerokości; gdy pierwsza kwota jest długa (100 000 000,00 zł), dostaje stałą szerokość (`wide`). Skład kwoty: `CompositionBar` (pasek 6 px + legenda). Puste pole: „—” w `subtle-foreground` i podpis „Brak w rekordzie”.' } } },
+  render: () => (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <InsetCard icon={<BarChart2 />} title="Portfel klienta" right={<span className="text-xs text-muted-foreground">Stan na dzień 09.12.2026 · Sidoma-Rachunki</span>}>
+        <MetricRow items={[
+          { label: 'Wartość portfela', value: '239 613,23 zł', sub: 'Razem (PLN+EUR+USD)' },
+          { label: 'Papiery wartościowe', value: '178 700,59 zł', sub: <CompositionBar parts={[{ label: 'Obligacje', value: '178 700,59 zł', amount: 178700.59, color: 'blue' }, { label: 'Pozostałe', value: '0,00 zł', amount: 0, color: 'gray' }]} /> },
+          { label: 'Gotówka', value: '610,92 zł' },
+        ]} />
+        <CardNote>Rachunek 00-00-000002, w którym klient jest reprezentantem, nie wlicza się do sumy portfela.</CardNote>
+      </InsetCard>
+      <InsetCard icon={<BarChart2 />} title="Emisja w liczbach">
+        <MetricRow wide={232} items={[
+          { label: 'Wartość emisji', value: '100 000 000,00 zł' }, { label: 'Subskrypcja', value: '05.12.2026', sub: 'do 05.12.2026' },
+          { label: 'Data przydziału', value: '—', sub: 'Brak w rekordzie', muted: true }, { label: 'Zapisy', value: '0', sub: 'Brak wyników' },
+        ]} />
+      </InsetCard>
+    </div>
+  ),
+}
+
+export const ZakladkiRekordu: StoryObj = {
+  name: 'Karta rekordu: zakładki',
+  parameters: { docs: { description: { story: 'Podkreślenie 2 px w kolorze `foreground`, 40 px wysokości, odstęp 16. Licznik w pigułce. Strzałki ←/→ przełączają zakładkę; w prototypie stan jest w adresie (`?tab=`). Komponent: `RecordTabs`.' } } },
+  render: function Render() {
+    const [tab, setTab] = useState('przeglad')
+    return (
+      <div className="max-w-3xl">
+        <RecordTabs value={tab} onChange={setTab} tabs={[{ id: 'przeglad', label: 'Przegląd i kontakt' }, { id: 'rachunki', label: 'Rachunki i portfel', count: 2 }, { id: 'dane', label: 'Dane klienta' }, { id: 'mifid', label: 'MiFID i AML' }, { id: 'zgody', label: 'Zgody, dokumenty i historia' }]} />
+      </div>
+    )
+  },
+}
+
+export const PanelSzczegolow: StoryObj = {
+  name: 'Karta rekordu: panel szczegółów',
+  parameters: { docs: { description: { story: 'Panel 320 px po prawej stronie karty rekordu. Na wierzchu to, czego doradca potrzebuje w rozmowie; reszta zwinięta do jednej linii podsumowania. Pola: etykieta 118 px `muted-foreground`, wartość 13 px. Komponent: `DetailSection`.' } } },
+  render: () => (
+    <div className="w-80 overflow-hidden rounded-xl border border-border bg-card">
+      <DetailSection title="Kontakt" rows={[['Preferowany', 'Centrala w imieniu Doradcy'], ['Ostatni kontakt', '20.11.2025, 10:15'], ['Najbliższy', <button className="font-medium text-highlight-foreground">Zaplanuj kontakt</button>]]} />
+      <DetailSection title="MiFID II" rows={[['Status', <Badge variant="success" dot>Aktualna</Badge>], ['Ważna do', '30.06.2027'], ['Grupa docelowa', 'Akumulacyjna rozszerzona'], ['Horyzont', 'powyżej 6 lat']]} />
+      <DetailSection title="Dane klienta" defaultOpen={false} summary="Osoba fizyczna krajowa · Rezydent · PESEL 00000000000" />
+      <DetailSection title="Zgody marketingowe" count={4} defaultOpen={false} summary="Formularz zgód podpisany 31.05.2022" />
+      <DetailSection title="Dane rejestrowe" rows={[['Nazwa', 'EMITENT ALFA'], ['NIP', <Val v={null} />], ['KRS', <Val v={null} />]]} />
+    </div>
+  ),
+}
+
+export const KomunikatWTresci: StoryObj = {
+  name: 'Karta rekordu: komunikat i pola',
+  parameters: { docs: { description: { story: 'Komunikat w głównej kolumnie, gdy w rekordzie brakuje danych potrzebnych do pracy (brief: „agent widzi, którego kontaktu brakuje”). Lista pól: wiersze 44 px, puste pola z ERP jako „Brak w rekordzie”, przypis o korekcie w Sidomie. Komponenty: `InlineAlert`, `FieldList`, `CardNote`.' } } },
+  render: () => (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <InlineAlert action={<Button variant="outline" size="sm"><Plus />Dodaj kontakt</Button>}>Brak adresu e-mail do tabel odsetkowych i wezwań do zapłaty (pole „Adres e-mail”: --Brak--).</InlineAlert>
+      <InsetCard icon={<FileText />} title="Warunki emisji" right={<span className="text-xs text-muted-foreground">Sidoma · tylko odczyt</span>}>
+        <FieldList rows={[['Produkt', 'EMITENT GAMMA'], ['Wartość nominalna', '0,00'], ['Cena emisyjna', '0,00'], ['Wielkość emisji (liczba certyfikatów)', null], ['Opis', 'import z Sidoma']]} />
+        <CardNote>Pola z Sidomy są tylko do odczytu. Trwałą korektę wprowadź w Sidomie, a MS DOS pobierze ją z następnym importem.</CardNote>
+      </InsetCard>
     </div>
   ),
 }
