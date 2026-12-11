@@ -1,0 +1,130 @@
+/* ================= Karta rekordu: klient, emitent, emisja =================
+   Figma ERP-UI, sekcja „Klient, emitent, emisja”. Główna kolumna + panel szczegółów 320 px.
+   Typografia: nazwa 20/28, liczby w metrykach 20/28 semibold, treść 13/16, etykiety i podpisy 12/16. */
+
+.rc{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:calc(100% - 52px)}
+.rc-main{min-width:0;padding:20px 20px 32px;display:flex;flex-direction:column;gap:16px}
+.rc-side{border-left:1px solid var(--border);min-width:0}
+
+/* nagłówek rekordu */
+.rc-head{display:flex;align-items:center;gap:16px;min-width:0}
+.rc-who{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rc-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.rc-name h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;color:var(--foreground)}
+.rc-meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--tertiary-foreground)}
+.rc-meta>span{display:inline-flex;align-items:center;gap:6px}
+.rc-meta .ico{color:var(--subtle-foreground)}
+.rc-sub{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.rc-crumb{display:flex;align-items:center;gap:6px;color:var(--highlight-foreground);font-weight:500}
+.rc-crumb .rc-chev{color:var(--subtle-foreground)}
+.rc-tile{width:56px;height:56px;flex:none;border-radius:14px;background:var(--secondary);color:var(--tertiary-foreground);display:flex;align-items:center;justify-content:center}
+.rc-tile.violet{background:var(--tag-violet);color:var(--tag-violet-foreground)}
+.rc-nodot{display:inline-flex}
+.rc-nodot .status::before{display:none}
+
+/* metryki: etykieta 12, wartość 20/28, podpis 12; równe komórki z pionowymi kreskami */
+.rc-metrics{display:grid}
+.rc-metric{display:flex;flex-direction:column;gap:4px;padding:14px 16px;min-width:0;border-right:1px solid var(--border)}
+.rc-metric:last-child{border-right:0}
+.rc-ml{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.rc-mv{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-mv.muted{color:var(--subtle-foreground)}
+.rc-ms{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.rc-note{display:flex;align-items:flex-start;gap:8px;padding:10px 16px;border-top:1px solid var(--border);background:var(--outline-hover);font-size:12px;line-height:16px;color:var(--tertiary-foreground)}
+.rc-note .ico{flex:none;margin-top:1px;color:var(--muted-foreground)}
+.rc-hint{font-size:12px;color:var(--muted-foreground);white-space:nowrap}
+
+/* skład kwoty: pasek + legenda */
+.rc-comp{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.rc-bar{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;background:var(--secondary)}
+.rc-bar i{display:block}
+.rc-bar .k-b{flex:1;background:var(--chart-1)}
+.rc-bar .k-c{flex:none;width:4px;background:var(--tag-green-accent)}
+.rc-leg{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--tertiary-foreground)}
+.rc-leg i{width:8px;height:8px;border-radius:4px;flex:none}
+.rc-leg .k-b{background:var(--chart-1)}.rc-leg .k-c{background:var(--tag-green-accent)}.rc-leg .k-o{background:var(--input-strong)}
+.rc-leg b{margin-left:auto;font-weight:500;color:var(--foreground)}
+
+/* zakładki z podkreśleniem */
+.rc-tabs{display:flex;gap:16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.rc-tabs button{height:40px;display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--muted-foreground);font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:color 150ms ease-out,box-shadow 150ms ease-out}
+.rc-tabs button[aria-selected="true"]{color:var(--foreground);box-shadow:inset 0 -2px 0 var(--foreground)}
+@media (hover:hover){.rc-tabs button:hover{color:var(--foreground)}}
+.rc-tabs button:focus-visible{outline:2px solid var(--ring);outline-offset:-2px;border-radius:6px}
+
+/* panel szczegółów: zwijane sekcje */
+.rc-sec{padding:14px 16px 12px 20px;border-bottom:1px solid var(--border)}
+.rc-sec h3{font:inherit}
+.rc-sec h3 button{width:100%;display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--foreground);font-weight:600;cursor:pointer;text-align:left}
+.rc-sec h3 button:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+.rc-sec .rc-chev{color:var(--subtle-foreground);transition:rotate 200ms var(--ease-out-soft)}
+.rc-sec:not(.open) .rc-chev{rotate:-90deg}
+.rc-sum{margin-top:2px;font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.rc-sec-b{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.rc-kv{display:flex;flex-direction:column;gap:2px}
+.rc-kv>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:5px 0;align-items:start}
+.rc-kv dt{color:var(--muted-foreground)}
+.rc-kv dd{margin:0;color:var(--foreground);min-width:0;overflow-wrap:anywhere}
+.rc-more{align-self:flex-start;font-size:12px;font-weight:500}
+.rc-empty{color:var(--subtle-foreground)}
+@media (prefers-reduced-motion:reduce){.rc-sec .rc-chev{transition:none}}
+
+/* tabele */
+.rc-scroll{overflow-x:auto}
+.rc-tbl .th{min-height:40px}
+.rc-tbl .tr>*{padding:0 12px}
+.rc-tbl .tr>*:first-child{padding-left:16px}
+.rc-tbl .r-al{justify-content:flex-end;text-align:right}
+.rc-tbl .muted{color:var(--muted-foreground)}
+.rc-strong{font-weight:600}
+.rc-chev{color:var(--subtle-foreground)}
+.rc-none{padding:20px 16px;text-align:center;border-top:1px solid var(--border)}
+.rc-none b{font-weight:600}
+
+/* historia kontaktów: wiersze dwulinijkowe 13/2/13 */
+.rc-hist{gap:12px}
+.rc-hist .two{padding:13px 0}
+
+/* rachunki: wiersz rozwijany */
+.rc-acc-row{border-bottom:1px solid var(--border)}
+.rc-acc-row:last-child{border-bottom:0}
+.rc-acc-row>.tr{width:100%;border:0;background:transparent;text-align:left;color:var(--foreground);padding:0;font:inherit}
+button.tr{cursor:pointer;transition:background-color 150ms ease-out}
+button.tr:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+@media (hover:hover){button.tr:hover{background:var(--outline-hover)}}
+.rc-acc-row.open>.tr{background:var(--outline-hover)}
+.rc-acc .two{padding:13px 0}
+.rc-chev-c{justify-content:center;padding:0!important}
+.rc-acc .rc-chev{transition:rotate 200ms var(--ease-out-soft)}
+.rc-acc-row:not(.open)>button.tr .rc-chev{rotate:-90deg}
+.rc-acc-exp{padding:12px 16px 16px 56px;background:var(--outline-hover);border-top:1px solid var(--border)}
+.rc-acc-card{display:grid;grid-template-columns:minmax(0,1fr) 200px 240px;background:var(--card);border-radius:10px;box-shadow:var(--sh-inner)}
+.rc-acc-card .rc-comp{margin-top:8px}
+
+/* komunikat w głównej kolumnie */
+.rc-alert{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:10px;background:var(--warning-muted);color:var(--warning-muted-foreground)}
+.rc-alert>span{flex:1;line-height:18px}
+.rc-alert .ico{flex:none}
+
+.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rc-fields>div{min-height:44px}
+
+/* węższe ekrany: panel szczegółów pod treścią */
+@media (max-width:1100px){
+  .rc{grid-template-columns:minmax(0,1fr)}
+  .rc-side{border-left:0;border-top:1px solid var(--border)}
+}
+@media (max-width:640px){
+  .rc-main{padding:16px}
+  .rc-head{align-items:flex-start}
+  .rc-metrics{grid-template-columns:1fr!important}
+  .rc-metric{border-right:0;border-bottom:1px solid var(--border)}
+  .rc-metric:last-child{border-bottom:0}
+  .rc-acc-exp{padding-left:16px}
+  .rc-acc-card{grid-template-columns:1fr}
+  .rc-alert{flex-wrap:wrap}
+  .rc-tbl{min-width:640px}
+  .rc-hint{display:none}
+  .rc .ic-h .btn{min-width:0}
+  .rc-hist .when{display:none}
+}

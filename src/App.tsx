@@ -9,6 +9,9 @@ import { Home, ModulePage } from './screens/Placeholder'
 import { Transakcje } from './screens/Transakcje'
 import { ImportHr } from './screens/ImportHr'
 import { Historia } from './screens/Historia'
+import { Klient } from './screens/Klient'
+import { Emitent } from './screens/Emitent'
+import { EmisjaFiz } from './screens/EmisjaFiz'
 
 function Screen() {
   const { route } = useApp()
@@ -21,6 +24,9 @@ function Screen() {
   if (a === 'transakcje') return <Transakcje />
   if (a === 'import-hr') return <ImportHr />
   if (a === 'historia') return <Historia />
+  if (a === 'klient') return <Klient />
+  if (a === 'emitent') return <Emitent />
+  if (a === 'emisja-fiz') return <EmisjaFiz />
   return <ModulePage path={route.path} />
 }
 

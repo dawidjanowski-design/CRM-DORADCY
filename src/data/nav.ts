@@ -13,7 +13,7 @@ export const NAV: NavSection[] = [
   // według briefu: lewe menu zaczyna się od „Pulpit”
   { id: 'pulpit', label: 'Pulpit', icon: 'home', groups: [{ items: [i('Pulpit', 'IT', 'pulpit'), i('Kalendarz', W)] }] },
   { id: 'klienci', label: 'Klient', icon: 'users', groups: [
-    { items: [i('Klienci', 'Klient'), i('Byty powiązane', 'Klient'), i('Sidoma-Rachunki', 'Klient')] },
+    { items: [i('Klienci', 'Klient', 'klient'), i('Byty powiązane', 'Klient'), i('Sidoma-Rachunki', 'Klient')] },
     { title: 'Dokumenty klienta', items: [i('Notatki Służbowe', 'Klient'), i('Oświadczenia do zleceń i transakcji', 'Klient'), i('Powiadomienia PN', 'Klient'), i('Dokumenty PN', W)] },
   ] },
   { id: 'aktywnosci', label: 'Aktywności', icon: 'calendar', groups: [{ items: [
@@ -26,7 +26,7 @@ export const NAV: NavSection[] = [
     { title: 'Raporty', items: [i('Zestawienia danych', 'Klient')] },
   ] },
   { id: 'emisje', label: 'Emisje', icon: 'box', groups: [
-    { items: [i('Emisje Obligacji', 'Emisje'), i('Emisje FIZ', 'Emisje'), i('Zdarzenia dla emisji', 'Emisje'), i('Partnerzy', 'Emisje'), i('Produkty', 'Emisje'), i('Instrumenty', W)] },
+    { items: [i('Emisje Obligacji', 'Emisje'), i('Emisje FIZ', 'Emisje', 'emisja-fiz'), i('Zdarzenia dla emisji', 'Emisje'), i('Partnerzy', 'Emisje', 'emitent'), i('Produkty', 'Emisje'), i('Instrumenty', W)] },
     { title: 'OTC', items: [i('Oferta OTC', 'Klient'), i('Tabela Ofertowa OTC', 'Emisje'), i('Ewidencja wysłanych ofert OTC', 'Emisje'), i('Dokumenty OTC', W)] },
     { title: 'Słowniki i kalendarze', items: [i('Dane referencyjne', 'Emisje'), i('Tabela Odsetkowa', 'Emisje'), i('Kalendarz płatności', 'Emisje'), i('Kalendarz biznesowy', 'Emisje')] },
   ] },
