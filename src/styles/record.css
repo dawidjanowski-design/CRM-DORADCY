@@ -98,7 +98,7 @@ button.tr:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .rc-chev-c{justify-content:center;padding:0!important}
 .rc-acc .rc-chev{transition:rotate 200ms var(--ease-out-soft)}
 .rc-acc-row:not(.open)>button.tr .rc-chev{rotate:-90deg}
-.rc-acc-exp{padding:12px 16px 16px 56px;background:var(--outline-hover);border-top:1px solid var(--border)}
+.rc-acc-exp{padding:12px 16px 16px;background:var(--outline-hover);border-top:1px solid var(--border)}
 .rc-acc-card{display:grid;grid-template-columns:minmax(0,1fr) 200px 240px;background:var(--card);border-radius:10px;box-shadow:var(--sh-inner)}
 .rc-acc-card .rc-comp{margin-top:8px}
 

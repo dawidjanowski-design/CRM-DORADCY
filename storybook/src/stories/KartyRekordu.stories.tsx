@@ -108,7 +108,7 @@ export const KlientRachunki: StoryObj = {
                 <TableCell><R>{a.papers}</R></TableCell><TableCell><R><b className="font-semibold text-foreground">{a.total}</b></R></TableCell>
               </TableRow>
               {open && (
-                <TableRow className="bg-outline-hover hover:bg-outline-hover"><TableCell colSpan={6} className="py-3 pr-4 pl-14">
+                <TableRow className="bg-outline-hover hover:bg-outline-hover"><TableCell colSpan={6} className="px-4 py-3">
                   <div className="grid grid-cols-[minmax(0,1fr)_200px_240px] divide-x divide-border rounded-[10px] border border-border bg-card">
                     <div className="flex flex-col gap-1 px-4 py-3.5"><span className="text-xs text-muted-foreground">Razem w PLN</span><span className="text-xl leading-7 font-semibold tabular-nums">{a.pln}</span>
                       <CompositionBar parts={[{ label: 'Obligacje', value: a.bonds!, amount: 178700.59, color: 'blue' }, { label: 'Gotówka', value: a.cash, amount: 610.92, color: 'green' }, { label: 'Pozostałe', value: a.other!, amount: 0, color: 'gray' }]} /></div>
