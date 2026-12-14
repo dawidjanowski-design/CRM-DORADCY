@@ -44,6 +44,7 @@
 .rc-leg i{width:8px;height:8px;border-radius:4px;flex:none}
 .rc-leg .k-b{background:var(--chart-1)}.rc-leg .k-c{background:var(--tag-green-accent)}.rc-leg .k-o{background:var(--input-strong)}
 .rc-leg b{margin-left:auto;font-weight:500;color:var(--foreground)}
+.rc-leg-plain b .rc-empty{font-weight:400}
 
 /* zakładki z podkreśleniem */
 .rc-tabs{display:flex;gap:16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}

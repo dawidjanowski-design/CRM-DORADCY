@@ -57,7 +57,7 @@ export const Klient: StoryObj = {
             <MetricRow items={[
               { label: 'Wartość portfela', value: PF.total, sub: 'Razem (PLN+EUR+USD)' },
               { label: 'Papiery wartościowe', value: PF.papers, sub: <CompositionBar parts={[{ label: 'Obligacje', value: PF.bonds, amount: 178700.59, color: 'blue' }, { label: 'Pozostałe', value: PF.other, amount: 0, color: 'gray' }]} /> },
-              { label: 'Gotówka', value: PF.cash },
+              { label: 'Gotówka', value: PF.cash, sub: <span className="mt-1.5 flex flex-col gap-1.5">{(['Środki w drodze', 'Blokady'] as const).map(l => <span key={l} className="flex items-center gap-1.5 text-xs text-tertiary-foreground">{l}<span className="ml-auto"><Val v={null} /></span></span>)}</span> },
             ]} />
             <CardNote>Rachunek {ACCOUNTS_REP[0].no}, w którym klient jest reprezentantem, nie wlicza się do sumy portfela.</CardNote>
           </InsetCard>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { go, useApp } from '../store'
 import { Avatar, Dialog, Icon, InsetCard, PageHead, Segmented } from '../components/ui'
-import { FieldCards, Fields, Grid, Metrics, RecHead, RecordLayout, SideSec, Tabs, Tag, useSoon } from '../components/Record'
+import { FieldCards, Fields, Grid, Metrics, V, RecHead, RecordLayout, SideSec, Tabs, Tag, useSoon } from '../components/Record'
 import {
   ACCOUNTS_OWN, ACCOUNTS_REP, AML, DANE_KLIENTA, HISTORIA, KLIENT as K, MIFID, OSINT, PORTFEL as PF, TRANSAKCJE, ZAPISY, ZGODY, ZGODY_META, ZLECENIA, type Account,
 } from '../data/rekordy'
@@ -70,7 +70,7 @@ export function Klient() {
             <Metrics items={[
               { label: 'Wartość portfela', value: PF.total, sub: 'Razem (PLN+EUR+USD)' },
               { label: 'Papiery wartościowe', value: PF.papers, sub: <Composition rows={[['Obligacje', PF.bonds, 'b'], ['Pozostałe', PF.other, 'o']]} /> },
-              { label: 'Gotówka', value: PF.cash },
+              { label: 'Gotówka', value: PF.cash, sub: <span className="rc-comp">{([['Środki w drodze', PF.inTransit], ['Blokady', PF.blocked]] as const).map(([l, v]) => <span key={l} className="rc-leg rc-leg-plain">{l}<b className="num"><V v={v} /></b></span>)}</span> },
             ]} />
             <p className="rc-note"><Icon name="info" size={14} />Rachunek {ACCOUNTS_REP[0].no}, w którym klient jest reprezentantem, nie wlicza się do sumy portfela.</p>
           </InsetCard>

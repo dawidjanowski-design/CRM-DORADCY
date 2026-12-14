@@ -239,7 +239,7 @@ export const Metryki: StoryObj = {
         <MetricRow items={[
           { label: 'Wartość portfela', value: '239 613,23 zł', sub: 'Razem (PLN+EUR+USD)' },
           { label: 'Papiery wartościowe', value: '178 700,59 zł', sub: <CompositionBar parts={[{ label: 'Obligacje', value: '178 700,59 zł', amount: 178700.59, color: 'blue' }, { label: 'Pozostałe', value: '0,00 zł', amount: 0, color: 'gray' }]} /> },
-          { label: 'Gotówka', value: '610,92 zł' },
+          { label: 'Gotówka', value: '610,92 zł', sub: <span className="mt-1.5 flex flex-col gap-1.5">{(['Środki w drodze', 'Blokady'] as const).map(l => <span key={l} className="flex items-center gap-1.5 text-xs text-tertiary-foreground">{l}<span className="ml-auto"><Val v={null} /></span></span>)}</span> },
         ]} />
         <CardNote>Rachunek 00-00-000002, w którym klient jest reprezentantem, nie wlicza się do sumy portfela.</CardNote>
       </InsetCard>

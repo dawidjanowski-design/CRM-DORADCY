@@ -27,6 +27,8 @@ export const PORTFEL = {
   pln: '179 311,51 zł',
   eur: '13 546,99 zł',                   // ERP podaje kwotę z jednostką „zł”
   cash: '610,92 zł',
+  inTransit: null as Val,               // środki w drodze: brak pola w klient.html
+  blocked: null as Val,                 // blokady gotówki: brak pola w klient.html (blokady są tylko przy zapisach)
   papers: '178 700,59 zł',
   bonds: '178 700,59 zł',
   other: '0,00 zł',
