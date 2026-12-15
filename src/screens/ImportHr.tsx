@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { go, useApp } from '../store'
 import { OP_TONE, REJECTED, ROWS, RUNS, type Run } from '../data/importHr'
-import { Avatar, Drawer, Empty, Icon, InsetCard, PageHead, Segmented, Status } from '../components/ui'
+import { Avatar, Drawer, Empty, Icon, InsetCard, PageHead, Segmented, Status, useDismiss } from '../components/ui'
 import { FilterPill } from '../components/Table'
 
 /* Import z HR (Optima): historia importów, szczegóły importu (zaimportowane / niezaimportowane), szuflada wiersza
@@ -63,12 +63,59 @@ function DetailHead({ run, meta, children }: { run: Run; meta: string; children?
   )
 }
 
+/* ---------- wybór okresu: gotowe zakresy albo własne daty od–do ---------- */
+type Period = { p: '7' | '30' | 'all' | 'custom'; from: string; to: string }
+const TODAY = '2026-12-08'   // „dziś” w danych przykładowych
+const back = (d: string, days: number) => new Date(Date.parse(d) - days * 864e5).toISOString().slice(0, 10)
+const dmy = (d: string) => d ? d.split('-').reverse().join('.') : '…'
+const inPeriod = (id: string, per: Period) => {
+  const d = id.slice(0, 10)
+  if (per.p === 'all') return true
+  if (per.p === 'custom') return (!per.from || d >= per.from) && (!per.to || d <= per.to)
+  return d > back(TODAY, Number(per.p))
+}
+const PRESETS: [Period['p'], string][] = [['7', 'Ostatnie 7 dni'], ['30', 'Ostatnie 30 dni'], ['all', 'Cały okres']]
+
+function PeriodPill({ value, onChange }: { value: Period; onChange: (p: Period) => void }) {
+  const [open, setOpen] = useState(false)
+  const [from, setFrom] = useState(value.from), [to, setTo] = useState(value.to)
+  const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null)
+  useDismiss(open, () => setOpen(false), [btn, pop], btn)
+  const label = value.p === 'custom' ? `${dmy(value.from)} – ${dmy(value.to)}` : PRESETS.find(x => x[0] === value.p)![1]
+  const pick = (p: Period['p']) => { onChange({ p, from: '', to: '' }); setOpen(false); btn.current?.focus() }
+  const ok = !!(from || to) && (!from || !to || from <= to)
+  return (
+    <div className="fwrap">
+      <button ref={btn} className={`pill ${value.p !== '30' ? 'on' : ''}`} aria-haspopup="dialog" aria-expanded={open}
+        onClick={() => { setOpen(o => !o); setFrom(value.from); setTo(value.to) }}>
+        <span className="pl"><Icon name="calendar" size={14} />Okres</span>
+        <span className="pv">{label}<Icon name="chevron-down" size={14} /></span>
+      </button>
+      <div ref={pop} className={`fmenu right ihr-period ${open ? 'open' : ''}`} role="dialog" aria-label="Okres">
+        <div className="fm-h">Okres</div>
+        <div className="fm-list" role="radiogroup" aria-label="Gotowe zakresy">
+          {PRESETS.map(([p, l]) => (
+            <button key={p} className="fo" role="radio" aria-checked={value.p === p} onClick={() => pick(p)}><span className="rd" /><span className="trunc">{l}</span></button>
+          ))}
+        </div>
+        <div className="ihr-range">
+          <span className="ihr-range-l">Własny zakres</span>
+          <label>Od<input type="date" className="input" value={from} max={to || TODAY} onChange={e => setFrom(e.target.value)} /></label>
+          <label>Do<input type="date" className="input" value={to} min={from || undefined} max={TODAY} onChange={e => setTo(e.target.value)} /></label>
+          <button className="btn btn-primary btn-sm" disabled={!ok} onClick={() => { onChange({ p: 'custom', from, to }); setOpen(false); btn.current?.focus() }}>Zastosuj</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- 1. historia importów ---------- */
 function History() {
   const { notify, route } = useApp()
   const [onlyIssues, setOnlyIssues] = useState(false)
+  const [period, setPeriod] = useState<Period>({ p: '30', from: '', to: '' })
   const [open, setOpen] = useState<string | null>('2026-12-07')
-  const all = onlyIssues ? RUNS.filter(r => r.status === 'error' || r.rejected > 0) : RUNS
+  const all = RUNS.filter(r => inPeriod(r.id, period) && (!onlyIssues || r.status === 'error' || r.rejected > 0))
   const pages = Math.max(1, Math.ceil(all.length / PAGE))
   const page = Math.min(pages, Math.max(1, Number(route.params.get('strona')) || 1))
   const runs = all.slice((page - 1) * PAGE, page * PAGE)
@@ -85,7 +132,7 @@ function History() {
       <div className="page">
         <Summary run={last} title="Ostatni import" right={<a className="btn btn-ghost btn-sm" href={`#/import-hr/${last.id}`}>Zobacz szczegóły<Icon name="arrow-right" size={14} /></a>} />
         <InsetCard icon="layers" title="Historia importów" count={all.length}
-          right={<button className={`tog ${onlyIssues ? 'on' : ''}`} aria-pressed={onlyIssues} onClick={() => { setOnlyIssues(v => !v); setPage(1) }}><Icon name="sliders" size={14} />Tylko z problemami</button>}>
+          right={<><PeriodPill value={period} onChange={p => { setPeriod(p); setPage(1) }} /><button className={`tog ${onlyIssues ? 'on' : ''}`} aria-pressed={onlyIssues} onClick={() => { setOnlyIssues(v => !v); setPage(1) }}><Icon name="sliders" size={14} />Tylko z problemami</button></>}>
           <div className="ihr-scroll">
             <div className="tbl ihr-tbl ihr-hist" role="table" aria-label="Historia importów" style={{ ['--cols' as string]: cols }}>
               <div className="tr th" role="row">
@@ -128,7 +175,9 @@ function History() {
               })}
             </div>
           </div>
-          {runs.length === 0 && <Empty icon="check-circle" title="Bez problemów" hint="Wszystkie importy z ostatnich dni przeszły bez odrzuconych wierszy." />}
+          {runs.length === 0 && (onlyIssues
+            ? <Empty icon="check-circle" title="Bez problemów" hint="W wybranym okresie wszystkie importy przeszły bez odrzuconych wierszy." />
+            : <Empty icon="calendar" title="Brak importów w tym okresie" hint="Wybierz inny zakres dat." />)}
           {runs.length > 0 && (
             <div className="hz-foot">
               <span className="muted">{(page - 1) * PAGE + 1}–{(page - 1) * PAGE + runs.length} z {all.length} importów</span>

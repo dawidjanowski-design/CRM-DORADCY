@@ -749,3 +749,11 @@ ul.prof-roles .meta{line-height:17px}
 .ihr-hist .tr>.ihr-tog+*{padding-left:4px}
 .ihr-files{padding-left:40px}
 .ihr-tbl.ihr-hist{min-width:1020px}
+/* wybór okresu w historii importów */
+.ihr-period{min-width:260px}
+.ihr-range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px -4px -4px;padding:10px 12px 12px;border-top:1px solid var(--border)}
+.ihr-range-l{grid-column:1/-1;font-size:12px;color:var(--muted-foreground)}
+.ihr-range label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--tertiary-foreground)}
+.ihr-range .input{height:32px;font-size:13px}
+.ihr-range .btn{grid-column:1/-1;justify-content:center}
+.ic-h .fwrap{display:flex}
