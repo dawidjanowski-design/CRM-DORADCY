@@ -91,7 +91,8 @@ function History() {
               <div className="tr th" role="row">
                 <div role="columnheader" aria-label="Pliki w imporcie" />
                 {[['calendar', 'Data wykonania'], ['zap', 'Uruchomienie'], ['check-circle', 'Status'], ['file-text', 'Pliki'], ['plus', 'Dodani'], ['edit-3', 'Zmienieni'], ['x-circle', 'Odrzuceni'], ['clock', 'Czas'], ['info', 'Uwagi']]
-                  .map(([i, l]) => <div key={l} role="columnheader" className={['Pliki', 'Dodani', 'Zmienieni', 'Odrzuceni'].includes(l) ? 'ihr-r' : ''}><Icon name={i} size={14} />{l}</div>)}
+                  // kolumny z liczbami bez ikon: więcej oddechu między kolumnami
+                  .map(([i, l]) => { const num = ['Pliki', 'Dodani', 'Zmienieni', 'Odrzuceni'].includes(l); return <div key={l} role="columnheader" className={num ? 'ihr-r' : ''}>{!num && <Icon name={i} size={14} />}{l}</div> })}
                 <div role="columnheader" aria-label="Otwórz" />
               </div>
               {runs.map(r => {
