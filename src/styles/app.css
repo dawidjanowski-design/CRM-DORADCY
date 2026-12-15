@@ -748,3 +748,4 @@ ul.prof-roles .meta{line-height:17px}
 .ihr-hist .tr>.ihr-tog{padding:0 0 0 10px!important;justify-content:center}
 .ihr-hist .tr>.ihr-tog+*{padding-left:4px}
 .ihr-files{padding-left:40px}
+.ihr-tbl.ihr-hist{min-width:1020px}

@@ -74,7 +74,7 @@ function History() {
   const runs = all.slice((page - 1) * PAGE, page * PAGE)
   const setPage = (n: number) => go(n > 1 ? `import-hr?strona=${n}` : 'import-hr')
   const last = RUNS.find(r => r.trigger === 'auto') ?? RUNS[0]
-  const cols = '32px 160px 158px 128px 56px 68px 80px 84px 84px minmax(130px,1fr) 40px'
+  const cols = '32px minmax(160px,1.3fr) minmax(158px,1.3fr) minmax(128px,1fr) minmax(56px,.6fr) minmax(68px,.7fr) minmax(84px,.8fr) minmax(88px,.8fr) minmax(84px,.8fr) minmax(130px,1.6fr) 40px'
   const n = (v: number, run: Run, bad = false) => <span className={`num ${run.status === 'error' || v === 0 ? 'dim' : bad ? 'ihr-bad' : ''}`}>{run.status === 'error' ? '–' : v}</span>
   return (
     <>
