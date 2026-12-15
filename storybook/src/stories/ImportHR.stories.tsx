@@ -28,7 +28,7 @@ export default meta
 const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 const OP_VARIANT: Record<Op, 'success' | 'info' | 'default'> = { 'Dodany': 'success', 'Zmieniony': 'info', 'Bez zmian': 'default' }
 const LAST = RUNS[0]                                   // Wt, 8 gru 2026, 02:00
-const FAILED = RUNS.find(r => r.status === 'error')!   // Czw, 3 gru 2026
+const FAILED = RUNS.find(r => r.id === '2026-12-03')!   // Czw, 3 gru 2026 (wspólne szczegóły trzech prób)
 const Head = ({ children, right }: { children: React.ReactNode; right?: boolean }) =>
   <span className={cn('flex items-center gap-1.5 [&>svg]:size-3.5 [&>svg]:text-subtle-foreground', right && 'justify-end')}>{children}</span>
 
@@ -44,7 +44,7 @@ function Summary({ run = LAST, title = 'Podsumowanie', right }: { run?: Run; tit
       <div className="flex flex-wrap items-center gap-2.5 border-b border-border px-4 py-3.5">
         {failed ? <Badge variant="destructive" dot>Błąd</Badge> : <Badge variant="success" dot>Udany</Badge>}
         <span className="text-sm font-semibold text-foreground">{run.long}, {run.time}</span>
-        <span className="text-xs text-muted-foreground">{failed ? `Przerwany po ${run.duration} · oczekiwany plik ${run.file}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
+        <span className="text-xs text-muted-foreground">{failed ? `Przerwany po ${run.total ?? run.duration} · oczekiwany plik ${run.file}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
       </div>
       <StatTiles items={failed ? tiles.map(s => ({ label: s.label, value: '–', tone: 'muted' as const })) : tiles} />
     </InsetCard>
@@ -55,7 +55,7 @@ function DetailHeader({ run = LAST }: { run?: Run }) {
   const failed = run.status === 'error'
   return (
     <PageHeader icon={<ArrowLeft />} crumbs={['Import z HR']} title={run.long.split(', ')[1]}
-      meta={`${run.long.split(', ')[0]}, ${run.time} · ${failed ? `przerwany po ${run.duration}` : `trwał ${run.duration}`}`}
+      meta={`${run.long.split(', ')[0]}, ${run.time} · ${failed ? `przerwany po ${run.total ?? run.duration}` : `trwał ${run.duration}`}`}
       actions={failed ? undefined : <Button variant="outline"><Download />Pobierz wiersze (CSV)</Button>} />
   )
 }
@@ -155,7 +155,7 @@ function Details({ tab, selected }: { tab: 'ok' | 'err'; selected?: string }) {
 
 /* ---------- 1. historia importów ---------- */
 const FILE_VARIANT = { info: 'blue', warn: 'amber', violet: 'violet' } as const
-const PAGE = 8
+const PAGE = 11
 
 function History({ openId = '2026-12-07' }: { openId?: string }) {
   const runs = RUNS.slice(0, PAGE)
@@ -185,7 +185,7 @@ function History({ openId = '2026-12-07' }: { openId?: string }) {
                     <TableCell className="pr-0">{files.length > 0 && (open ? <ChevronDown className="size-4 text-muted-foreground" /> : <ChevronRight className="size-4 text-subtle-foreground" />)}</TableCell>
                     <TableCell className="font-semibold">{r.date}, {r.time}</TableCell>
                     <TableCell className="text-tertiary-foreground"><span className="flex items-center gap-1.5 [&>svg]:size-3.5 [&>svg]:text-subtle-foreground">{r.trigger === 'manual' ? <><User />Ręcznie, {r.by}</> : <><Clock />Automatycznie</>}</span></TableCell>
-                    <TableCell><span className="flex items-center gap-2">{r.status === 'ok' ? <Badge variant="success" dot>Udany</Badge> : <Badge variant="destructive" dot>Błąd</Badge>}{r.attempts && r.attempts > 1 && <span className="text-xs text-muted-foreground">{r.attempts} próby</span>}</span></TableCell>
+                    <TableCell><span className="flex items-center gap-2">{r.status === 'ok' ? <Badge variant="success" dot>Udany</Badge> : <Badge variant="destructive" dot>Błąd</Badge>}</span></TableCell>
                     <TableCell className="text-right tabular-nums">{r.files}</TableCell>
                     <TableCell className="text-right">{n(r.added, r)}</TableCell><TableCell className="text-right">{n(r.changed, r)}</TableCell><TableCell className="text-right">{n(r.rejected, r, true)}</TableCell>
                     <TableCell className="tabular-nums text-tertiary-foreground">{r.duration}</TableCell>
@@ -226,7 +226,7 @@ function History({ openId = '2026-12-07' }: { openId?: string }) {
 /* ---------- ekrany ---------- */
 export const Historia: StoryObj = {
   name: '1. Historia importów',
-  parameters: { docs: { description: { story: 'Jeden wiersz na uruchomienie (automatyczne powtórzenia: wynik ostatniej próby i liczba prób). Strzałka na początku wiersza rozwija pliki wczytane w imporcie, reszta wiersza otwiera szczegóły. 8 importów na stronę.' } } },
+  parameters: { docs: { description: { story: 'Każda próba importu to osobny wiersz (log), nieudane próby jednego dnia prowadzą do wspólnych szczegółów. Strzałka na początku wiersza rozwija pliki wczytane w imporcie, reszta wiersza otwiera szczegóły. 11 wierszy na stronę.' } } },
   render: () => <History />,
 }
 

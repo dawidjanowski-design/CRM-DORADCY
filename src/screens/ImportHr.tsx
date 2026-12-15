@@ -10,7 +10,7 @@ import { FilterPill } from '../components/Table'
    Trasy: #/import-hr[?strona=N], #/import-hr/<id>[?tab=bledy][&wiersz=<ID Optima>] */
 
 const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
-const PAGE = 8
+const PAGE = 11
 const plural = (n: number) => (n === 1 ? 'wiersz' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'wiersze' : 'wierszy')
 
 export function ImportHr() {
@@ -40,7 +40,7 @@ function Summary({ run, title, right }: { run: Run; title: string; right?: React
       <div className="ihr-head">
         <Status tone={failed ? 'danger' : 'ok'}>{failed ? 'Błąd' : 'Udany'}</Status>
         <b>{run.long}, {run.time}</b>
-        <span className="muted">{failed ? `Przerwany po ${run.duration} · oczekiwany plik ${run.file}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
+        <span className="muted">{failed ? `Przerwany po ${run.total ?? run.duration} · oczekiwany plik ${run.file}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
       </div>
       <div className="ihr-tiles">
         {tiles.map(([l, v, t]) => <div key={l}><span>{l}</span><b className={`num ${failed ? 'dim' : t ?? ''}`}>{v}</b></div>)}
@@ -147,13 +147,13 @@ function History() {
                 const isOpen = has && open === r.id
                 return (
                   <div key={r.id} role="rowgroup" className={isOpen ? 'ihr-open' : ''}>
-                    <a className="tr ihr-row" role="row" href={`#/import-hr/${r.id}`} aria-label={`Import z ${r.date}, ${r.time}`}>
+                    <a className="tr ihr-row" role="row" href={`#/import-hr/${r.link ?? r.id}`} aria-label={`Import z ${r.date}, ${r.time}`}>
                       <div role="cell" className="ihr-tog">{has && (
                         <button type="button" className="ibtn sm" aria-expanded={isOpen} aria-label={isOpen ? 'Zwiń listę plików' : 'Pokaż pliki w imporcie'}
                           onClick={e => { e.preventDefault(); e.stopPropagation(); setOpen(isOpen ? null : r.id) }}><Icon name="chevron-down" size={16} className="ihr-chev ihr-rot" /></button>)}</div>
                       <div role="cell"><b>{r.date}, {r.time}</b></div>
                       <div role="cell" className="ihr-t3">{r.trigger === 'manual' ? <><Icon name="user" size={14} />Ręcznie, {r.by}</> : <><Icon name="clock" size={14} />Automatycznie</>}</div>
-                      <div role="cell"><Status tone={r.status === 'error' ? 'danger' : 'ok'}>{r.status === 'error' ? 'Błąd' : 'Udany'}</Status>{r.attempts && r.attempts > 1 && <span className="ihr-small muted">{r.attempts} próby</span>}</div>
+                      <div role="cell"><Status tone={r.status === 'error' ? 'danger' : 'ok'}>{r.status === 'error' ? 'Błąd' : 'Udany'}</Status></div>
                       <div role="cell" className="ihr-r num">{r.files}</div>
                       <div role="cell" className="ihr-r">{n(r.added, r)}</div><div role="cell" className="ihr-r">{n(r.changed, r)}</div><div role="cell" className="ihr-r">{n(r.rejected, r, true)}</div>
                       <div role="cell" className="num ihr-t3">{r.duration}</div>
@@ -340,15 +340,16 @@ function RowDetail({ row, run }: { row: (typeof ROWS)[number]; run: Run }) {
 function Failed({ run }: { run: Run }) {
   const { notify } = useApp()
   const lastOk = RUNS.find(r => r.status === 'ok' && r.trigger === 'auto' && r.id < run.id)
-  const details = [`ERR_SOURCE_MISSING: brak pliku ${run.file}`, 'Katalog: \\\\optima-exp\\hr\\out · próby: 3 · ostatnia: 02:10:04', `ID zadania: imp-${run.id.replace(/-/g, '')}-0200`]
+  const tries = run.tries ?? [run.time]
+  const details = [`ERR_SOURCE_MISSING: brak pliku ${run.file}`, `Katalog: \\\\optima-exp\\hr\\out · próby: ${tries.length} · ostatnia: ${tries[tries.length - 1]}:04`, `ID zadania: imp-${run.id.replace(/-/g, '')}-0200`]
   return (
     <>
-      <DetailHead run={run} meta={`${run.long.split(', ')[0]}, ${run.time} · przerwany po ${run.duration}`} />
+      <DetailHead run={run} meta={`${run.long.split(', ')[0]}, ${run.time} · przerwany po ${run.total ?? run.duration}`} />
       <div className="page">
         <Summary run={run} title="Podsumowanie" />
         <section className="ihr-fail" aria-labelledby="ihr-fail-h">
           <h2 id="ihr-fail-h"><Icon name="x-circle" size={18} />Import nie został wykonany</h2>
-          <p>Do 02:15 w katalogu wymiany nie pojawił się plik eksportu z Optimy. MS DOS próbował 3 razy (02:00, 02:05, 02:10). Żaden pracownik nie został dodany ani zmieniony.</p>
+          <p>{tries.length > 1 ? 'Do 02:15 w' : 'W'} katalogu wymiany nie pojawił się plik eksportu z Optimy. MS DOS próbował {tries.length === 1 ? '1 raz' : `${tries.length} razy`} ({tries.join(', ')}). Żaden pracownik nie został dodany ani zmieniony.</p>
           <div className="ihr-tech"><span>Szczegóły dla IT</span>{details.map(d => <code key={d} className="mono">{d}</code>)}</div>
           <div className="ihr-act">
             <button className="btn btn-primary" onClick={() => notify('Import uruchomiony. Wynik pojawi się w historii za około 2 minuty')}><Icon name="repeat" size={14} />Ponów import teraz</button>

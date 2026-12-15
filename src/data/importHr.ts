@@ -5,7 +5,8 @@ export type RunFile = { name: string; why: string; tone: 'info' | 'warn' | 'viol
 export type Run = {
   id: string; date: string; long: string; time: string; status: 'ok' | 'error'
   trigger: 'auto' | 'manual'; by?: string                // uruchomienie: automatycznie albo ręcznie przez IT
-  attempts?: number                                     // automatyczne powtórzenia: jeden wiersz, wynik ostatniej próby
+  link?: string                                         // każda próba to osobny wiersz; nieudane próby jednego dnia prowadzą do wspólnych szczegółów
+  tries?: string[]; total?: string                      // godziny wszystkich prób i łączny czas na ekranie nieudanego importu
   files: number; fileList?: RunFile[]                   // w jednym imporcie może zostać wczytanych kilka plików
   added: number; changed: number; rejected: number; inFile: number; file: string; duration: string; note?: string
 }
@@ -22,11 +23,14 @@ const RECENT: Run[] = [
   { id: '2026-12-06', date: 'Nd, 6 gru 2026', long: 'Niedziela, 6 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 1, rejected: 0, inFile: 1242, file: 'hr_export_20261206.csv', duration: '1 min 21 s' },
   { id: '2026-12-05', date: 'Sb, 5 gru 2026', long: 'Sobota, 5 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 0, rejected: 0, inFile: 1242, file: 'hr_export_20261205.csv', duration: '1 min 19 s' },
   { id: '2026-12-04', date: 'Pt, 4 gru 2026', long: 'Piątek, 4 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 11, changed: 23, rejected: 1, inFile: 1243, file: 'hr_export_20261204.csv', duration: '1 min 55 s', note: '1 wiersz odrzucony' },
-  { id: '2026-12-03', date: 'Czw, 3 gru 2026', long: 'Czwartek, 3 grudnia 2026', time: '02:00', status: 'error', trigger: 'auto', attempts: 3, files: 0, added: 0, changed: 0, rejected: 0, inFile: 0, file: 'hr_export_20261203.csv', duration: '12 s', note: 'Brak pliku z Optimy' },
-  { id: '2026-12-02', date: 'Śr, 2 gru 2026', long: 'Środa, 2 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', attempts: 2, files: 1, added: 3, changed: 12, rejected: 0, inFile: 1233, file: 'hr_export_20261202.csv', duration: '1 min 40 s', note: 'Udany w 2. próbie, 02:05' },
+  { id: '2026-12-03-0210', link: '2026-12-03', date: 'Czw, 3 gru 2026', long: 'Czwartek, 3 grudnia 2026', time: '02:10', status: 'error', trigger: 'auto', files: 0, added: 0, changed: 0, rejected: 0, inFile: 0, file: 'hr_export_20261203.csv', duration: '4 s', note: 'Brak pliku z Optimy' },
+  { id: '2026-12-03-0205', link: '2026-12-03', date: 'Czw, 3 gru 2026', long: 'Czwartek, 3 grudnia 2026', time: '02:05', status: 'error', trigger: 'auto', files: 0, added: 0, changed: 0, rejected: 0, inFile: 0, file: 'hr_export_20261203.csv', duration: '4 s', note: 'Brak pliku z Optimy' },
+  { id: '2026-12-03', date: 'Czw, 3 gru 2026', long: 'Czwartek, 3 grudnia 2026', time: '02:00', status: 'error', trigger: 'auto', tries: ['02:00', '02:05', '02:10'], total: '12 s', files: 0, added: 0, changed: 0, rejected: 0, inFile: 0, file: 'hr_export_20261203.csv', duration: '4 s', note: 'Brak pliku z Optimy' },
+  { id: '2026-12-02-0205', date: 'Śr, 2 gru 2026', long: 'Środa, 2 grudnia 2026', time: '02:05', status: 'ok', trigger: 'auto', files: 1, added: 3, changed: 12, rejected: 0, inFile: 1233, file: 'hr_export_20261202.csv', duration: '1 min 40 s' },
+  { id: '2026-12-02', date: 'Śr, 2 gru 2026', long: 'Środa, 2 grudnia 2026', time: '02:00', status: 'error', trigger: 'auto', tries: ['02:00'], files: 0, added: 0, changed: 0, rejected: 0, inFile: 0, file: 'hr_export_20261202.csv', duration: '4 s', note: 'Brak pliku z Optimy' },
 ]
 
-/* starsze importy (codziennie o 02:00) – tylko do stronicowania historii, 31 importów jak w Figmie */
+/* starsze importy (codziennie o 02:00) – tylko do stronicowania historii, razem 34 wiersze jak w Figmie */
 const DAYS = ['Nd', 'Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sb']
 const DAYS_LONG = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota']
 const MON = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']
