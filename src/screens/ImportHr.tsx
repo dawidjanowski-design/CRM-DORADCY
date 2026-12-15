@@ -74,7 +74,7 @@ function History() {
   const runs = all.slice((page - 1) * PAGE, page * PAGE)
   const setPage = (n: number) => go(n > 1 ? `import-hr?strona=${n}` : 'import-hr')
   const last = RUNS.find(r => r.trigger === 'auto') ?? RUNS[0]
-  const cols = '172px 166px 132px 64px 72px 88px 88px 84px minmax(150px,1fr) 44px'
+  const cols = '32px 160px 158px 128px 56px 68px 80px 84px 84px minmax(130px,1fr) 40px'
   const n = (v: number, run: Run, bad = false) => <span className={`num ${run.status === 'error' || v === 0 ? 'dim' : bad ? 'ihr-bad' : ''}`}>{run.status === 'error' ? '–' : v}</span>
   return (
     <>
@@ -89,16 +89,20 @@ function History() {
           <div className="ihr-scroll">
             <div className="tbl ihr-tbl ihr-hist" role="table" aria-label="Historia importów" style={{ ['--cols' as string]: cols }}>
               <div className="tr th" role="row">
+                <div role="columnheader" aria-label="Pliki w imporcie" />
                 {[['calendar', 'Data wykonania'], ['zap', 'Uruchomienie'], ['check-circle', 'Status'], ['file-text', 'Pliki'], ['plus', 'Dodani'], ['edit-3', 'Zmienieni'], ['x-circle', 'Odrzuceni'], ['clock', 'Czas'], ['info', 'Uwagi']]
                   .map(([i, l]) => <div key={l} role="columnheader" className={['Pliki', 'Dodani', 'Zmienieni', 'Odrzuceni'].includes(l) ? 'ihr-r' : ''}><Icon name={i} size={14} />{l}</div>)}
                 <div role="columnheader" aria-label="Otwórz" />
               </div>
               {runs.map(r => {
-                const many = (r.fileList?.length ?? 0) > 1
-                const isOpen = many && open === r.id
+                const has = !!r.fileList?.length
+                const isOpen = has && open === r.id
                 return (
                   <div key={r.id} role="rowgroup" className={isOpen ? 'ihr-open' : ''}>
                     <a className="tr ihr-row" role="row" href={`#/import-hr/${r.id}`} aria-label={`Import z ${r.date}, ${r.time}`}>
+                      <div role="cell" className="ihr-tog">{has && (
+                        <button type="button" className="ibtn sm" aria-expanded={isOpen} aria-label={isOpen ? 'Zwiń listę plików' : 'Pokaż pliki w imporcie'}
+                          onClick={e => { e.preventDefault(); e.stopPropagation(); setOpen(isOpen ? null : r.id) }}><Icon name="chevron-down" size={16} className="ihr-chev ihr-rot" /></button>)}</div>
                       <div role="cell"><b>{r.date}, {r.time}</b></div>
                       <div role="cell" className="ihr-t3">{r.trigger === 'manual' ? <><Icon name="user" size={14} />Ręcznie, {r.by}</> : <><Icon name="clock" size={14} />Automatycznie</>}</div>
                       <div role="cell"><Status tone={r.status === 'error' ? 'danger' : 'ok'}>{r.status === 'error' ? 'Błąd' : 'Udany'}</Status>{r.attempts && r.attempts > 1 && <span className="ihr-small muted">{r.attempts} próby</span>}</div>
@@ -106,10 +110,7 @@ function History() {
                       <div role="cell" className="ihr-r">{n(r.added, r)}</div><div role="cell" className="ihr-r">{n(r.changed, r)}</div><div role="cell" className="ihr-r">{n(r.rejected, r, true)}</div>
                       <div role="cell" className="num ihr-t3">{r.duration}</div>
                       <div role="cell" className={r.status === 'error' ? 'ihr-err' : r.rejected ? 'ihr-warn' : 'ihr-t3 ihr-small'}><span className="trunc">{r.note}</span></div>
-                      <div role="cell">{many
-                        ? <button type="button" className="ibtn sm" aria-expanded={isOpen} aria-label={isOpen ? 'Zwiń listę plików' : 'Pokaż pliki w imporcie'}
-                            onClick={e => { e.preventDefault(); e.stopPropagation(); setOpen(isOpen ? null : r.id) }}><Icon name="chevron-down" size={16} className="ihr-chev ihr-rot" /></button>
-                        : <Icon name="chevron-right" size={14} className="ihr-chev" />}</div>
+                      <div role="cell"><Icon name="chevron-right" size={14} className="ihr-chev" /></div>
                     </a>
                     {isOpen && (
                       <div className="ihr-files" role="row">

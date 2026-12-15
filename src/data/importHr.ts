@@ -43,7 +43,10 @@ const OLDER: Run[] = Array.from({ length: 23 }, (_, i) => {
   }
 })
 
-export const RUNS: Run[] = [...RECENT, ...OLDER]
+// każdy import z plikiem ma listę plików; przy jednym pliku to po prostu nowy plik z Optimy
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+export const RUNS: Run[] = [...RECENT, ...OLDER].map(r => r.fileList || !r.files ? r
+  : { ...r, fileList: [{ name: r.file, why: 'Nowy plik', tone: 'info' as const, rows: `${fmt(r.inFile)} wierszy` }] })
 
 // import nie usuwa pracowników: operacje to tylko dodanie, zmiana albo brak zmian
 export type Op = 'Dodany' | 'Zmieniony' | 'Bez zmian'
