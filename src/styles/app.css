@@ -722,3 +722,26 @@ ul.prof-roles .meta{line-height:17px}
   .hz-c-text{grid-area:text}.hz-c-text .trunc{white-space:normal}
   .hz-day{padding:0 16px}
 }
+
+/* Import z HR – historia: liczby do prawej, rozwinięcie z listą plików, stronicowanie */
+.ihr-hist .ihr-r{justify-content:flex-end;text-align:right}
+.ihr-hist .ihr-row .ihr-t3 .ico{color:var(--subtle-foreground)}
+.ihr-hist .ibtn.sm{margin:0 -6px}
+.ihr-rot{transition:rotate 200ms var(--ease-out-soft);rotate:-90deg}
+[aria-expanded="true"] .ihr-rot{rotate:0deg}
+.ihr-open>.tr{background:var(--outline-hover)}
+.ihr-files{grid-column:1/-1;display:block;padding:12px 16px 14px;background:var(--outline-hover);border-bottom:1px solid var(--border)}
+.ihr-files-card{display:block!important;padding:0!important;background:var(--card);border-radius:10px;box-shadow:var(--sh-inner);overflow:hidden}
+.ihr-files-h{padding:10px 12px;font-size:12px;font-weight:500;color:var(--tertiary-foreground);border-bottom:1px solid var(--border)}
+.ihr-file{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.ihr-file:last-child{border-bottom:0}
+.ihr-file .ico{color:var(--subtle-foreground)}
+.ihr-file b{font-weight:500}
+.ihr-pager{display:flex;align-items:center;gap:2px}
+.ihr-pg{min-width:28px;height:28px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:var(--tertiary-foreground);font-size:12px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ihr-pg.on{background:var(--accent-active);color:var(--foreground)}
+@media (hover:hover){.ihr-pg:not(.on):hover{background:var(--outline-hover)}}
+.ihr-pg:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.ihr-rot{transition:none}}
+.ihr-hist .tr>*{padding:0 12px;white-space:nowrap}
+.ihr-hist .tr>*:first-child{padding-left:16px}
