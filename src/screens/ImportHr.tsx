@@ -31,8 +31,10 @@ export function ImportHr() {
 /* ---------- podsumowanie: status, data, plik i kafelki z liczbami ---------- */
 function Summary({ run, title, right }: { run: Run; title: string; right?: React.ReactNode }) {
   const failed = run.status === 'error'
+  const files = run.fileList ?? []
+  const many = files.length > 1   // import z kilku plików: suma wierszy i lista plików pod liczbami
   const tiles: [string, string, string?][] = [
-    ['Wierszy w pliku', failed ? '–' : nf(run.inFile)], ['Dodani', failed ? '–' : String(run.added)], ['Zmienieni', failed ? '–' : String(run.changed)],
+    [many ? 'Wierszy w plikach' : 'Wierszy w pliku', failed ? '–' : nf(many ? files.reduce((s, f) => s + f.count, 0) : run.inFile)], ['Dodani', failed ? '–' : String(run.added)], ['Zmienieni', failed ? '–' : String(run.changed)],
     ['Odrzuceni', failed ? '–' : String(run.rejected), !failed && run.rejected ? 'bad' : undefined],
   ]
   return (
@@ -40,11 +42,19 @@ function Summary({ run, title, right }: { run: Run; title: string; right?: React
       <div className="ihr-head">
         <Status tone={failed ? 'danger' : 'ok'}>{failed ? 'Błąd' : 'Udany'}</Status>
         <b>{run.long}, {run.time}</b>
-        <span className="muted">{failed ? `Przerwany po ${run.total ?? run.duration} · oczekiwany plik ${run.file}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
+        <span className="muted">{failed ? `Przerwany po ${run.total ?? run.duration} · oczekiwany plik ${run.file}` : many ? `Trwał ${run.duration} · ${files.length} ${files.length < 5 ? 'pliki' : 'plików'}` : `Trwał ${run.duration} · plik ${run.file}`}</span>
       </div>
       <div className="ihr-tiles">
         {tiles.map(([l, v, t]) => <div key={l}><span>{l}</span><b className={`num ${failed ? 'dim' : t ?? ''}`}>{v}</b></div>)}
       </div>
+      {many && (
+        <div className="ihr-sum-files">
+          <div className="ihr-files-h">Pliki wczytane w tym imporcie</div>
+          {files.map(f => (
+            <div key={f.name} className="ihr-file"><Icon name="file-text" size={14} /><b>{f.name}</b><span className="rc-nodot"><Status tone={f.tone}>{f.why}</Status></span><span className="grow" /><span className="muted">{f.rows}</span></div>
+          ))}
+        </div>
+      )}
     </InsetCard>
   )
 }

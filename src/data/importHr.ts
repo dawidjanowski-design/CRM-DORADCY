@@ -1,7 +1,7 @@
 // Import z HR (Optima): dane przykładowe, te same co w Figmie (sekcja „Import z HR”) i w Storybooku. Fikcyjne.
 // Trasy: #/import-hr[?strona=N] (historia), #/import-hr/<id> (szczegóły), ?tab=bledy, ?wiersz=<ID Optima>
 
-export type RunFile = { name: string; why: string; tone: 'info' | 'warn' | 'violet'; rows: string }
+export type RunFile = { name: string; why: string; tone: 'info' | 'warn' | 'violet'; rows: string; count: number }
 export type Run = {
   id: string; date: string; long: string; time: string; status: 'ok' | 'error'
   trigger: 'auto' | 'manual'; by?: string                // uruchomienie: automatycznie albo ręcznie przez IT
@@ -14,11 +14,11 @@ export type Run = {
 const RECENT: Run[] = [
   { id: '2026-12-08', date: 'Wt, 8 gru 2026', long: 'Wtorek, 8 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 6, changed: 14, rejected: 2, inFile: 1248, file: 'hr_export_20261208.csv', duration: '1 min 42 s', note: '2 wiersze odrzucone' },
   { id: '2026-12-07-1120', date: 'Pn, 7 gru 2026', long: 'Poniedziałek, 7 grudnia 2026', time: '11:20', status: 'ok', trigger: 'manual', by: 'M. Wilczek', files: 1, added: 0, changed: 2, rejected: 0, inFile: 1244, file: 'hr_export_20261207.csv', duration: '48 s' },
-  { id: '2026-12-07', date: 'Pn, 7 gru 2026', long: 'Poniedziałek, 7 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 3, added: 2, changed: 9, rejected: 0, inFile: 1244, file: 'hr_export_20261207.csv', duration: '2 min 05 s',
+  { id: '2026-12-07', date: 'Pn, 7 gru 2026', long: 'Poniedziałek, 7 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 3, added: 2, changed: 9, rejected: 0, inFile: 1254, file: 'hr_export_20261207.csv', duration: '2 min 05 s',
     fileList: [
-      { name: 'hr_export_20261207.csv', why: 'Nowy plik', tone: 'info', rows: '1 251 wierszy' },
-      { name: 'hr_export_20261204.csv', why: 'Poprawiony w Optimie (wersja 2)', tone: 'warn', rows: '1 wiersz wczytany ponownie' },
-      { name: 'hr_export_20261201.csv', why: 'Ponowienie: dodano brakujące stanowisko', tone: 'violet', rows: '2 wiersze wczytane ponownie' },
+      { name: 'hr_export_20261207.csv', why: 'Nowy plik', tone: 'info', rows: '1 251 wierszy', count: 1251 },
+      { name: 'hr_export_20261204.csv', why: 'Poprawiony w Optimie (wersja 2)', tone: 'warn', rows: '1 wiersz wczytany ponownie', count: 1 },
+      { name: 'hr_export_20261201.csv', why: 'Ponowienie: dodano brakujące stanowisko', tone: 'violet', rows: '2 wiersze wczytane ponownie', count: 2 },
     ] },
   { id: '2026-12-06', date: 'Nd, 6 gru 2026', long: 'Niedziela, 6 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 1, rejected: 0, inFile: 1242, file: 'hr_export_20261206.csv', duration: '1 min 21 s' },
   { id: '2026-12-05', date: 'Sb, 5 gru 2026', long: 'Sobota, 5 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 0, rejected: 0, inFile: 1242, file: 'hr_export_20261205.csv', duration: '1 min 19 s' },
@@ -50,7 +50,7 @@ const OLDER: Run[] = Array.from({ length: 23 }, (_, i) => {
 // każdy import z plikiem ma listę plików; przy jednym pliku to po prostu nowy plik z Optimy
 const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 export const RUNS: Run[] = [...RECENT, ...OLDER].map(r => r.fileList || !r.files ? r
-  : { ...r, fileList: [{ name: r.file, why: 'Nowy plik', tone: 'info' as const, rows: `${fmt(r.inFile)} wierszy` }] })
+  : { ...r, fileList: [{ name: r.file, why: 'Nowy plik', tone: 'info' as const, rows: `${fmt(r.inFile)} wierszy`, count: r.inFile }] })
 
 // import nie usuwa pracowników: operacje to tylko dodanie, zmiana albo brak zmian
 export type Op = 'Dodany' | 'Zmieniony' | 'Bez zmian'

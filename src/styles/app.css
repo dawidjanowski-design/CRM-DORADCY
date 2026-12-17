@@ -757,3 +757,5 @@ ul.prof-roles .meta{line-height:17px}
 .ihr-range .input{height:32px;font-size:13px}
 .ihr-range .btn{grid-column:1/-1;justify-content:center}
 .ic-h .fwrap{display:flex}
+.ihr-sum-files{border-top:1px solid var(--border)}
+.ihr-sum-files .ihr-files-h,.ihr-sum-files .ihr-file{padding-left:16px;padding-right:16px}
