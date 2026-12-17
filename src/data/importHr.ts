@@ -1,7 +1,7 @@
 // Import z HR (Optima): dane przykładowe, te same co w Figmie (sekcja „Import z HR”) i w Storybooku. Fikcyjne.
 // Trasy: #/import-hr[?strona=N] (historia), #/import-hr/<id> (szczegóły), ?tab=bledy, ?wiersz=<ID Optima>
 
-export type RunFile = { name: string; why: string; tone: 'info' | 'warn' | 'violet'; rows: string; count: number }
+export type RunFile = { name: string; why: string; tone: 'info' | 'warn' | 'violet'; rows: string; count: number; ids?: string[] }   // ids: wiersze (ID Optima) z tego pliku; reszta z pierwszego
 export type Run = {
   id: string; date: string; long: string; time: string; status: 'ok' | 'error'
   trigger: 'auto' | 'manual'; by?: string                // uruchomienie: automatycznie albo ręcznie przez IT
@@ -17,8 +17,8 @@ const RECENT: Run[] = [
   { id: '2026-12-07', date: 'Pn, 7 gru 2026', long: 'Poniedziałek, 7 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 3, added: 2, changed: 9, rejected: 0, inFile: 1254, file: 'hr_export_20261207.csv', duration: '2 min 05 s',
     fileList: [
       { name: 'hr_export_20261207.csv', why: 'Nowy plik', tone: 'info', rows: '1 251 wierszy', count: 1251 },
-      { name: 'hr_export_20261204.csv', why: 'Poprawiony w Optimie (wersja 2)', tone: 'warn', rows: '1 wiersz wczytany ponownie', count: 1 },
-      { name: 'hr_export_20261201.csv', why: 'Ponowienie: dodano brakujące stanowisko', tone: 'violet', rows: '2 wiersze wczytane ponownie', count: 2 },
+      { name: 'hr_export_20261204.csv', why: 'Poprawiony w Optimie (wersja 2)', tone: 'warn', rows: '1 wiersz wczytany ponownie', count: 1, ids: ['002145'] },
+      { name: 'hr_export_20261201.csv', why: 'Ponowienie: dodano brakujące stanowisko', tone: 'violet', rows: '2 wiersze wczytane ponownie', count: 2, ids: ['004218', '004220'] },
     ] },
   { id: '2026-12-06', date: 'Nd, 6 gru 2026', long: 'Niedziela, 6 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 1, rejected: 0, inFile: 1242, file: 'hr_export_20261206.csv', duration: '1 min 21 s' },
   { id: '2026-12-05', date: 'Sb, 5 gru 2026', long: 'Sobota, 5 grudnia 2026', time: '02:00', status: 'ok', trigger: 'auto', files: 1, added: 0, changed: 0, rejected: 0, inFile: 1242, file: 'hr_export_20261205.csv', duration: '1 min 19 s' },
@@ -80,3 +80,6 @@ export const REJECTED = [
   { id: '003995', line: 1203, name: 'Kinga Duda', reason: 'Nieznany kod działu', hint: 'Dział D-017 nie istnieje w MS DOS. Sprawdź kod lub dodaj dział.', field: 'kod_dzialu', value: 'D-017' },
   { id: '002877', line: 1231, name: 'Piotr Nowicki', reason: 'Zduplikowane ID Optima', hint: 'To samo ID występuje w wierszach 1 231 i 1 232.', field: 'id_pracownika', value: '002877' },
 ]
+
+/** Plik, z którego pochodzi wiersz importu (przy imporcie z kilku plików) */
+export const fileOf = (run: Run, id: string) => { const fl = run.fileList ?? []; return (fl.find(f => f.ids?.includes(id)) ?? fl[0])?.name ?? run.file }

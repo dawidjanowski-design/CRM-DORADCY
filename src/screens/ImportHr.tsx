@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { go, useApp } from '../store'
-import { OP_TONE, REJECTED, ROWS, RUNS, type Run } from '../data/importHr'
+import { OP_TONE, REJECTED, ROWS, RUNS, fileOf, type Run } from '../data/importHr'
 import { Avatar, Drawer, Empty, Icon, InsetCard, PageHead, Segmented, Status, useDismiss } from '../components/ui'
 import { FilterPill } from '../components/Table'
 
@@ -228,8 +228,10 @@ function Details({ run }: { run: Run }) {
   const changed = run.added + run.changed
   const unchanged = run.inFile - run.rejected - changed
 
-  const okCols = '120px minmax(220px,1.3fr) minmax(170px,1fr) 160px 140px 130px'
-  const errCols = '120px 130px 200px minmax(260px,1fr) 150px 150px'
+  // import z kilku plików: kolumna „Plik”, a „Wiersz w pliku” dotyczy tego pliku
+  const many = (run.fileList?.length ?? 0) > 1
+  const okCols = many ? '100px minmax(170px,1fr) minmax(150px,1fr) 120px 124px minmax(200px,1.1fr) 116px' : '120px minmax(220px,1.3fr) minmax(170px,1fr) 160px 140px 130px'
+  const errCols = many ? '110px minmax(180px,1fr) 120px 180px minmax(240px,1.3fr) 140px 140px' : '120px 130px 200px minmax(260px,1fr) 150px 150px'
 
   return (
     <>
@@ -255,10 +257,11 @@ function Details({ run }: { run: Run }) {
         {tab === 'ok' ? (
           <InsetCard icon="user" title="Wiersze zaimportowane" right={<span className="muted ihr-small">Pokazano {rows.length} z {changed} ze zmianami · {nf(unchanged)} bez zmian</span>}>
             <div className="ihr-scroll">
-              <div className="tbl ihr-tbl" role="table" aria-label="Wiersze zaimportowane" style={{ ['--cols' as string]: okCols }}>
+              <div className={`tbl ihr-tbl ${many ? 'ihr-multi' : ''}`} role="table" aria-label="Wiersze zaimportowane" style={{ ['--cols' as string]: okCols }}>
                 <div className="tr th" role="row">
                   <div role="columnheader"><Icon name="hash" size={14} />ID Optima</div>
                   {[['user', 'Pracownik'], ['award', 'Stanowisko'], ['layers', 'Dział'], ['calendar', 'Zatrudniony od']].map(([i, l]) => <div key={l} role="columnheader"><Icon name={i} size={14} />{l}</div>)}
+                  {many && <div role="columnheader"><Icon name="file-text" size={14} />Plik</div>}
                   <div role="columnheader"><Icon name="repeat" size={14} />Operacja</div>
                 </div>
                 {rows.map(r => (
@@ -268,6 +271,7 @@ function Details({ run }: { run: Run }) {
                     <div role="cell"><span className="trunc">{r.title}</span></div>
                     <div role="cell" className="ihr-t2">{r.dept}</div>
                     <div role="cell" className="num ihr-t3">{r.since}</div>
+                    {many && <div role="cell" className="mono ihr-t2"><span className="trunc">{fileOf(run, r.id)}</span></div>}
                     <div role="cell"><Status tone={OP_TONE[r.op]}>{r.op}</Status></div>
                   </button>
                 ))}
@@ -284,17 +288,18 @@ function Details({ run }: { run: Run }) {
                 <button className="btn btn-secondary" onClick={() => notify('Plik błędów zostanie pobrany jako CSV')}><Icon name="download" size={14} />Pobierz plik błędów (CSV)</button>
               </div>
             )}
-            <InsetCard icon="x-circle" title="Wiersze niezaimportowane" right={<span className="muted ihr-small">{run.rejected} z {nf(run.inFile)} wierszy w pliku</span>}>
+            <InsetCard icon="x-circle" title="Wiersze niezaimportowane" right={<span className="muted ihr-small">{run.rejected} z {nf(run.inFile)} wierszy w {many ? 'plikach' : 'pliku'}</span>}>
               {run.rejected === 0 ? <Empty icon="check-circle" title="Wszystkie wiersze zaimportowane" hint="W tym imporcie żaden wiersz nie został odrzucony." /> : (
                 <div className="ihr-scroll">
-                  <div className="tbl ihr-tbl" role="table" aria-label="Wiersze niezaimportowane" style={{ ['--cols' as string]: errCols }}>
+                  <div className={`tbl ihr-tbl ${many ? 'ihr-multi' : ''}`} role="table" aria-label="Wiersze niezaimportowane" style={{ ['--cols' as string]: errCols }}>
                     <div className="tr th" role="row">
-                      {[['hash', 'ID Optima'], ['file-text', 'Wiersz w pliku'], ['user', 'Imię i nazwisko z pliku'], ['alert-circle', 'Powód błędu'], ['folder', 'Pole w pliku'], ['edit-3', 'Wartość w pliku']]
+                      {[['hash', 'ID Optima'], ...(many ? [['file-text', 'Plik']] : []), ['file-text', 'Wiersz w pliku'], ['user', 'Imię i nazwisko z pliku'], ['alert-circle', 'Powód błędu'], ['folder', 'Pole w pliku'], ['edit-3', 'Wartość w pliku']]
                         .map(([i, l]) => <div key={l} role="columnheader"><Icon name={i} size={14} />{l}</div>)}
                     </div>
                     {rej.map(r => (
                       <div key={r.id} className="tr" role="row">
                         <div role="cell" className="num ihr-t2">{r.id}</div>
+                        {many && <div role="cell" className="mono ihr-t2"><span className="trunc">{fileOf(run, r.id)}</span></div>}
                         <div role="cell" className="num ihr-t3">{nf(r.line)}</div>
                         <div role="cell"><b>{r.name}</b></div>
                         <div role="cell" className="ihr-reason"><b>{r.reason}</b><span>{r.hint}</span></div>
@@ -328,7 +333,7 @@ function RowDetail({ row, run }: { row: (typeof ROWS)[number]; run: Run }) {
   ]
   return (
     <div className="ihr-dw">
-      <div className="ihr-who"><Avatar initials={row.initials} color={row.color} size={32} /><div><b>{row.name}</b><span className="muted">ID Optima {row.id} · wiersz {nf(row.line)} w pliku</span></div></div>
+      <div className="ihr-who"><Avatar initials={row.initials} color={row.color} size={32} /><div><b>{row.name}</b><span className="muted">ID Optima {row.id} · wiersz {nf(row.line)} w pliku{(run.fileList?.length ?? 0) > 1 ? ` ${fileOf(run, row.id)}` : ''}</span></div></div>
       <div className="ihr-op"><Status tone={OP_TONE[row.op]}>{row.op}</Status><span className="muted">w imporcie z {run.long.split(', ')[1]}, {run.time}</span></div>
       {row.changes && (
         <InsetCard icon="repeat" title="Co się zmieniło">

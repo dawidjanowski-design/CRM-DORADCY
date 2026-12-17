@@ -759,3 +759,5 @@ ul.prof-roles .meta{line-height:17px}
 .ic-h .fwrap{display:flex}
 .ihr-sum-files{border-top:1px solid var(--border)}
 .ihr-sum-files .ihr-files-h,.ihr-sum-files .ihr-file{padding-left:16px;padding-right:16px}
+.ihr-tbl.ihr-multi{min-width:900px}
+.ihr-multi .tr>*{white-space:nowrap}
